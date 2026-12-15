@@ -23,7 +23,7 @@
                 {{ $users->count() }} pengguna.
             </div>
 
-            {{-- HASIL LAPORAN --}}
+            {{-- hasil laporan --}}
             <section class="mb-5">
                 <div class="d-flex justify-content-between align-items-center mb-3">
                     <h5 class="fw-bold mb-0">Data Laporan</h5>
@@ -74,7 +74,7 @@
                 @endforelse
             </section>
 
-            {{-- HASIL KLAIM --}}
+            {{-- hasil klaim --}}
             <section class="mb-5">
                 <div class="d-flex justify-content-between align-items-center mb-3">
                     <h5 class="fw-bold mb-0">Data Klaim</h5>
@@ -118,7 +118,7 @@
                 @endforelse
             </section>
 
-            {{-- HASIL PENGGUNA --}}
+            {{-- Hasil pengguna --}}
             <section class="mb-4">
                 <div class="d-flex justify-content-between align-items-center mb-3">
                     <h5 class="fw-bold mb-0">Data Pengguna</h5>

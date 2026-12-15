@@ -25,6 +25,8 @@ class AdminController extends Controller
 
         $totalClaims = Claim::count();
 
+        $totalConfirmations = Confirmation::count();
+
         // Data jumlah laporan per bulan
         $monthlyReports = Report::selectRaw('MONTH(created_at) as month, COUNT(*) as total')
             ->whereYear('created_at', now()->year)
@@ -43,6 +45,7 @@ class AdminController extends Controller
             'totalReports',
             'pendingReports',
             'totalClaims',
+            'totalConfirmations',
             'reportChart'
         ));
     }
@@ -85,6 +88,7 @@ class AdminController extends Controller
             'image' => 'required|image|mimes:jpg,jpeg,png|max:2048',
         ]);
 
+        // Simpan file ke storage/app/public/reports, lalu ambil path-nya
         $imagePath = $request->file('image')->store('reports', 'public');
 
         // status ditentukan di server bukan dari form
@@ -104,18 +108,18 @@ class AdminController extends Controller
             ->with('success', 'Laporan berhasil ditambahkan dan langsung dipublikasikan.');
     }
 
-    // Menyetujui laporan dari user
+    // Menyetujui laporan dari user, sehingga tampil di katalog
     public function approveReport($id)
     {
         $report = Report::findOrFail($id);
 
+        // Hanya laporan yang masih 'menunggu' yang boleh diproses
         if ($report->status !== 'menunggu') {
             return back()->with('error', 'Laporan ini sudah diproses.');
         }
 
         $report->update([
             'status' => 'dipublikasikan',
-            'admin_note' => null,
         ]);
 
         return back()->with('success', 'Laporan berhasil disetujui dan dipublikasikan.');
@@ -132,7 +136,6 @@ class AdminController extends Controller
 
         $report->update([
             'status' => 'ditolak',
-            'admin_note' => null,
         ]);
 
         return back()->with('success', 'Laporan berhasil ditolak.');
@@ -149,6 +152,8 @@ class AdminController extends Controller
 
         return view('admin.confirmations', compact('confirmations'));
     }
+
+    // Menyetujui konfirmasi penemuan
     public function approveConfirmation($id)
     {
         $confirmation = Confirmation::with('report')->findOrFail($id);
@@ -161,15 +166,14 @@ class AdminController extends Controller
             'status' => 'disetujui',
         ]);
 
+        // Barang hilang dianggap sudah ditemukan, jadi laporannya 'selesai'
         $confirmation->report->update([
             'status' => 'selesai',
         ]);
 
-        $statusTerbaru = $confirmation->report->fresh()->status;
-
         return back()->with(
             'success',
-            'Konfirmasi disetujui. Status laporan terbaru: ' . $statusTerbaru
+            'Konfirmasi berhasil disetujui dan laporan telah diselesaikan.'
         );
     }
 
@@ -190,6 +194,8 @@ class AdminController extends Controller
     }
 
     /// KELOLA KLAIM
+
+    // Menampilkan semua pengajuan klaim (padanan "daftar transaksi")
     public function claims()
     {
         $claims = Claim::with(['user', 'report'])
@@ -325,7 +331,7 @@ class AdminController extends Controller
         return view('admin.users-edit', compact('user'));
     }
 
-    // menyimpan perubahan data
+    // menyimpan perubahan data (termasuk role)
     public function updateUser(Request $request, $id)
     {
         // Admin tidak boleh mengubah data atau role akun sendiri
@@ -364,6 +370,7 @@ class AdminController extends Controller
             return back()->with('error', 'Akun admin tidak dapat dihapus.');
         }
 
+        // Laporan, klaim, dan konfirmasi milik pengguna ikut terhapus
         $user->delete();
 
         return redirect()->route('admin.users')

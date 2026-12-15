@@ -20,10 +20,7 @@ Route::get('/', function () {
     return redirect()->route('login');
 })->name('root');
 
-// ==================================================
 // HALAMAN PUBLIK
-// ==================================================
-
 Route::get('/catalog', [ReportController::class, 'index'])
     ->name('home');
 
@@ -31,10 +28,7 @@ Route::get('/reports/{id}', [ReportController::class, 'show'])
     ->whereNumber('id')
     ->name('reports.show');
 
-// ==================================================
 // HALAMAN PENGUNJUNG
-// ==================================================
-
 Route::middleware('guest')->group(function () {
 
     Route::get('/register', function () {
@@ -50,22 +44,16 @@ Route::middleware('guest')->group(function () {
     Route::post('/login', [AuthController::class, 'login']);
 });
 
-// ==================================================
 // LOGOUT (ADMIN DAN USER)
-// ==================================================
-
 Route::post('/logout', [AuthController::class, 'logout'])
     ->middleware('auth')
     ->name('logout');
 
-// ==================================================
 // HALAMAN KHUSUS USER
-// ==================================================
-
 Route::middleware(['auth', 'role:user'])->group(function () {
 
     Route::get('/dashboard', function () {
-        return view('dashboard.index');
+        return view('user.dashboard');
     })->name('dashboard');
 
     Route::get('/my-reports', [ReportController::class, 'myReports'])
@@ -102,9 +90,7 @@ Route::middleware(['auth', 'role:user'])->group(function () {
         ->name('confirmations.store');
 });
 
-// ==================================================
 // HALAMAN KHUSUS ADMIN
-// ==================================================
 
 Route::middleware(['auth', 'role:admin'])
     ->prefix('admin')
@@ -145,7 +131,6 @@ Route::middleware(['auth', 'role:admin'])
         Route::get('/confirmations', [AdminController::class, 'confirmations'])
             ->name('confirmations');
 
-        // VERIFIKASI KONFIRMASI
         Route::patch('/confirmations/{id}/approve', [AdminController::class, 'approveConfirmation'])
             ->name('confirmations.approve');
 
@@ -169,5 +154,4 @@ Route::middleware(['auth', 'role:admin'])
 
         Route::delete('/users/{id}', [AdminController::class, 'deleteUser'])
             ->name('users.delete');
-
     });

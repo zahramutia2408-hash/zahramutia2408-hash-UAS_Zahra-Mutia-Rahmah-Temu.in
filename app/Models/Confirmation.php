@@ -3,8 +3,6 @@
 namespace App\Models;
 
 use Illuminate\Database\Eloquent\Model;
-use App\Models\Report;
-use App\Models\User;
 
 class Confirmation extends Model
 {
@@ -14,9 +12,9 @@ class Confirmation extends Model
         'proof_description',
         'proof_image',
         'status',
-        'admin_note',
     ];
 
+    /// RELASI
     // Konfirmasi terkait dengan satu laporan
     public function report()
     {

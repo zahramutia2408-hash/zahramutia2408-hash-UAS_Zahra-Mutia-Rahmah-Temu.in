@@ -13,6 +13,9 @@ class Category extends Model
         'name',
     ];
 
+    /// RELASI
+
+    // Satu kategori punya banyak laporan
     public function reports()
     {
         return $this->hasMany(Report::class);

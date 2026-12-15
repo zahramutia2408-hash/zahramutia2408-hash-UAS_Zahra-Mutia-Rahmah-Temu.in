@@ -138,7 +138,6 @@
             </div>
         </form>
 
-
         <div class="row g-3 g-md-4" data-aos="fade-up">
 
             @forelse ($reports as $report)
@@ -216,7 +215,6 @@
             @endforelse
 
     </main>
-
 
     @include('layouts.user-footer')
 

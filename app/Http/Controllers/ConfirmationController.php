@@ -8,7 +8,8 @@ use Illuminate\Http\Request;
 
 class ConfirmationController extends Controller
 {
-    // Menampilkan formulir konfirmasi penemuan barang
+    // KONFIRMASI PENEMUAN BARANG
+    //Menampilkan formulir konfirmasi penemuan barang
     public function create($report_id)
     {
         $report = Report::where('type', 'lost')
@@ -19,7 +20,7 @@ class ConfirmationController extends Controller
             abort(403, 'Kamu tidak dapat mengonfirmasi penemuan barang milik sendiri.');
         }
 
-        return view('confirmations.create', compact('report'));
+        return view('user.confirmation-create', compact('report'));
     }
 
     // Menyimpan konfirmasi penemuan barang
@@ -38,12 +39,8 @@ class ConfirmationController extends Controller
             'proof_image' => 'required|image|mimes:jpg,jpeg,png|max:2048',
         ]);
 
-        $proofImage = null;
-
-        if ($request->hasFile('proof_image')) {
-            $proofImage = $request->file('proof_image')
-                ->store('confirmations', 'public');
-        }
+        //  File bukti disimpan ke storage/app/public/confirmations.
+        $proofImage = $request->file('proof_image')->store('confirmations', 'public');
 
         Confirmation::create([
             'report_id' => $report->id,

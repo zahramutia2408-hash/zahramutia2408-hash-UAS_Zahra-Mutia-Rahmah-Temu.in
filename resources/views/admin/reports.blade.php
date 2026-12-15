@@ -128,7 +128,6 @@
                                                         </button>
                                                     </form>
 
-
                                                     {{-- Tombol Tolak --}}
                                                     <form action="{{ route('admin.reports.reject', $report->id) }}"
                                                         method="POST"

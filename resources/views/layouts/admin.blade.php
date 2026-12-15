@@ -130,7 +130,6 @@
             </div>
 
             {{-- Profile admin --}}
-
             <div class="ms-auto">
                 <ul class="list-unstyled">
                     <li class="dropdown pc-h-item header-user-profile">
@@ -142,7 +141,6 @@
 
                             <span>{{ Auth::user()->name }}</span>
                         </a>
-
 
                         <div class="dropdown-menu dropdown-user-profile dropdown-menu-end pc-h-dropdown">
                             <div class="dropdown-header">
@@ -176,7 +174,6 @@
             </div>
         </div>
     </header>
-
 
     <div class="pc-container">
         <div class="pc-content">

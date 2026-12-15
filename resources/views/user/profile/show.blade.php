@@ -126,13 +126,10 @@
                                     <i class="bi bi-pencil-square me-1"></i>
                                     Edit Profil
                                 </a>
-
                             </div>
                         </div>
-
                     </div>
                 </div>
-
             </div>
         </section>
 

@@ -8,7 +8,9 @@ use Illuminate\Validation\Rule;
 
 class ProfileController extends Controller
 {
-    // Menampilkan profil sesuai role
+    // TAMPILAN PROFIL
+
+    //Menampilkan profil sesuai role
     public function show()
     {
         $user = auth()->user();
@@ -19,7 +21,7 @@ class ProfileController extends Controller
         }
 
         // Jika yang login adalah pengguna
-        return view('profile.show', compact('user'));
+        return view('user.profile.show', compact('user'));
     }
 
     // Menampilkan formulir edit profil sesuai role
@@ -27,20 +29,20 @@ class ProfileController extends Controller
     {
         $user = auth()->user();
 
-        // Jika yang login adalah admin
         if ($user->role === 'admin') {
             return view('admin.profile-edit', compact('user'));
         }
 
-        // Jika yang login adalah pengguna
-        return view('profile.edit', compact('user'));
+        return view('user.profile.edit', compact('user'));
     }
 
+    // UBAH PROFIL
     // Menyimpan perubahan profil
     public function update(Request $request)
     {
         $user = auth()->user();
 
+        // validasi dijalankan server (gagal = kembali ke form)
         $validated = $request->validate([
             'name' => 'required|string|max:255',
             'nim' => 'required|string|max:30',
@@ -66,7 +68,7 @@ class ProfileController extends Controller
             $validated['photo'] = $request->file('photo')
                 ->store('profile-photos', 'public');
         } else {
-            // Jangan mengubah foto lama jika tidak mengunggah foto baru
+            // Tidak ada foto baru, jadi foto lama
             unset($validated['photo']);
         }
 
@@ -78,7 +80,7 @@ class ProfileController extends Controller
                 ->with('success', 'Profil admin berhasil diperbarui.');
         }
 
-        return redirect()->route('profile.show')
+        return redirect()->route('user.profile.show')
             ->with('success', 'Profil berhasil diperbarui.');
     }
 }

@@ -60,14 +60,11 @@
                             Belum punya akun?
                             <a href="{{ url('/register') }}">Daftar sekarang</a>
                         </p>
-
                     </div>
                 </div>
-
             </div>
         </div>
     </div>
-
 </body>
 
 </html>

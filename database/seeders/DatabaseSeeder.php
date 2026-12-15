@@ -10,6 +10,9 @@ class DatabaseSeeder extends Seeder
 {
     public function run(): void
     {
+
+        $this->call(CategorySeeder::class);
+
         // Akun Admin
         User::updateOrCreate(
             ['email' => 'admin@gmail.com'],
@@ -29,5 +32,7 @@ class DatabaseSeeder extends Seeder
                 'role' => 'user',
             ]
         );
+
+        $this->call(ReportSeeder::class);
     }
 }

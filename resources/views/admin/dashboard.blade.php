@@ -66,15 +66,15 @@
         <div class="col-md-6 col-xl-3">
             <div class="card dashboard-stat-card h-100">
                 <div class="card-body">
-                    <h3 class="mb-4 f-w-800 text-muted">Menunggu Verifikasi</h3>
+                    <h3 class="mb-4 f-w-800 text-muted">Total Konfirmasi</h3>
                     <h4 class="mb-4">
-                        {{ number_format($pendingReports, 0, ',', '.') }}
-                        <span class="badge bg-light-warning border border-warning">
-                            <i class="ti ti-clock"></i> Menunggu
+                        {{ number_format($totalConfirmations, 0, ',', '.') }}
+                        <span class="badge bg-light-primary border border-primary">
+                            <i class="ti ti-search"></i> Konfirmasi
                         </span>
                     </h4>
                     <p class="mb-0 text-muted fs-6">
-                        Jumlah laporan yang belum diverifikasi admin
+                        Jumlah seluruh konfirmasi penemuan barang
                     </p>
                 </div>
             </div>

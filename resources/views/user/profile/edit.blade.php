@@ -52,7 +52,6 @@
 
                 <div class="row justify-content-center">
                     <div class="col-12 col-md-9 col-lg-7">
-
                         <div class="card shadow-sm border-0">
                             <div class="card-body p-4 p-md-5">
 
@@ -94,9 +93,7 @@
                                                 Format JPG, JPEG, atau PNG. Maksimal 2 MB.
                                             </small>
                                         </div>
-
                                     </div>
-
 
                                     <div class="mb-3">
                                         <label for="name" class="form-label fw-semibold">
@@ -157,15 +154,11 @@
                                             Batal
                                         </a>
                                     </div>
-
                                 </form>
-
                             </div>
                         </div>
-
                     </div>
                 </div>
-
             </div>
         </section>
 

@@ -4,7 +4,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Ajukan Klaim - Temu.in</title>
+    <title>Konfirmasi Barang Ditemukan - Temu.in</title>
 
     <link href="https://fonts.googleapis.com" rel="preconnect">
     <link href="https://fonts.gstatic.com" rel="preconnect" crossorigin>
@@ -33,15 +33,16 @@
             <div class="card border-0 shadow-sm mx-auto" style="max-width: 700px;">
                 <div class="card-body p-4 p-lg-5">
 
-                    <h3 class="fw-bold mb-2">Formulir Klaim Barang</h3>
+                    <h3 class="fw-bold mb-2">Formulir Konfirmasi Barang Ditemukan</h3>
                     <p class="text-muted mb-4">
-                        Lengkapi bukti untuk menunjukkan bahwa barang ini benar milikmu.
+                        Lengkapi informasi penemuan agar admin dapat membantu proses pengembalian barang kepada
+                        pemiliknya.
                     </p>
 
                     <div class="alert alert-info">
                         <strong>Barang:</strong> {{ $report->title }}
                         <br>
-                        <strong>Lokasi ditemukan:</strong> {{ $report->location }}
+                        <strong>Lokasi kehilangan:</strong> {{ $report->location }}
                     </div>
 
                     @if ($errors->any())
@@ -54,24 +55,24 @@
                         </div>
                     @endif
 
-                    <form action="{{ route('claims.store', $report->id) }}" method="POST"
+                    <form action="{{ route('confirmations.store', $report->id) }}" method="POST"
                         enctype="multipart/form-data">
                         @csrf
 
                         <div class="mb-3">
                             <label class="form-label fw-semibold">
-                                Bukti Kepemilikan <span class="text-danger">*</span>
+                                Deskripsi Penemuan <span class="text-danger">*</span>
                             </label>
                             <textarea name="proof_description" class="form-control" rows="5"
-                                placeholder="Jelaskan ciri-ciri khusus barang yang hanya diketahui pemiliknya..." required>{{ old('proof_description') }}</textarea>
+                                placeholder="Jelaskan kapan, di mana, dan bagaimana kamu menemukan barang tersebut..." required>{{ old('proof_description') }}</textarea>
                             <small class="text-muted">
-                                Contoh: warna, merek, goresan khusus, isi barang, atau ciri lainnya.
+                                Sertakan lokasi penemuan, waktu, dan kondisi barang.
                             </small>
                         </div>
 
                         <div class="mb-4">
                             <label class="form-label fw-semibold">
-                                Foto Bukti <span class="text-danger">*</span>
+                                Foto Barang yang Ditemukan <span class="text-danger">*</span>
                             </label>
                             <input type="file" name="proof_image" class="form-control" accept=".jpg,.jpeg,.png"
                                 required>
@@ -82,21 +83,16 @@
 
                         <div class="d-flex gap-2">
                             <button type="submit" class="btn btn-success">
-                                Kirim Pengajuan Klaim
+                                Kirim Konfirmasi
                             </button>
 
                             <a href="{{ route('reports.show', $report->id) }}" class="btn btn-outline-secondary">
                                 Batal
                             </a>
-
-
                         </div>
-
                     </form>
-
                 </div>
             </div>
-
         </div>
     </main>
 

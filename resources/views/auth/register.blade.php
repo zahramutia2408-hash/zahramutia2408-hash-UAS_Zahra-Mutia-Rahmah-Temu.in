@@ -96,14 +96,11 @@
                             Sudah punya akun?
                             <a href="{{ url('/login') }}">Login di sini</a>
                         </p>
-
                     </div>
                 </div>
-
             </div>
         </div>
     </div>
-
 </body>
 
 </html>

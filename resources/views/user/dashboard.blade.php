@@ -6,14 +6,12 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Dashboard - Temu.in</title>
 
-    <!-- Fonts -->
     <link href="https://fonts.googleapis.com" rel="preconnect">
     <link href="https://fonts.gstatic.com" rel="preconnect" crossorigin>
     <link
         href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&family=Poppins:wght@400;500;600;700&family=Raleway:wght@400;500;600;700&display=swap"
         rel="stylesheet">
 
-    <!-- Template CSS -->
     <link href="{{ asset('template-user/assets/vendor/bootstrap/css/bootstrap.min.css') }}" rel="stylesheet">
     <link href="{{ asset('template-user/assets/vendor/bootstrap-icons/bootstrap-icons.css') }}" rel="stylesheet">
     <link href="{{ asset('template-user/assets/vendor/aos/aos.css') }}" rel="stylesheet">
@@ -35,7 +33,7 @@
             </div>
         @endif
 
-        <!-- Hero Section -->
+        {{-- Hero Section --}}
         <section class="hero section dark-background">
 
             <div class="container">
@@ -74,9 +72,9 @@
             </div>
 
         </section>
-        <!-- End Hero Section -->
 
-        <!-- Menu Utama Cards -->
+
+        {{-- menu utama --}}
         <section class="featured section">
             <div class="container" data-aos="fade-up">
 
@@ -89,7 +87,7 @@
                 <div class="container">
                     <div class="row gy-4 justify-content-center">
 
-                        <!-- Riwayat Aktivitas -->
+                        {{-- riwayat aktivitas --}}
                         <div class="col-md-4 col-lg-3" data-aos="fade-up" data-aos-delay="100">
                             <div class="card h-100">
                                 <div class="img">
@@ -108,7 +106,7 @@
                             </div>
                         </div>
 
-                        <!-- Buat Laporan -->
+                        {{-- buat laporan --}}
                         <div class="col-md-4 col-lg-3" data-aos="fade-up" data-aos-delay="200">
                             <div class="card h-100">
                                 <div class="img">
@@ -127,7 +125,7 @@
                             </div>
                         </div>
 
-                        <!-- Katalog -->
+                        {{-- katalog --}}
                         <div class="col-md-4 col-lg-3" data-aos="fade-up" data-aos-delay="300">
                             <div class="card h-100">
                                 <div class="img">
@@ -145,15 +143,12 @@
                                 </div>
                             </div>
                         </div>
-
                     </div>
                 </div>
 
         </section>
-        <!-- End Dashboard Cards -->
 
-
-        <!-- Cara Kerja Temu.in -->
+        {{-- card cara kerja --}}
         <section class="featured section">
             <div class="container" data-aos="fade-up">
 
@@ -207,19 +202,15 @@
                             </p>
                         </div>
                     </div>
-
                 </div>
             </div>
         </section>
-        <!-- Akhir Cara Kerja Temu.in -->
 
-
-        <!-- Tips dan Keamanan -->
+        {{-- card tips --}}
         <section class="featured section">
             <div class="container" data-aos="fade-up">
                 <div class="row g-4">
 
-                    <!-- Tips Melapor -->
                     <div class="col-lg-6">
                         <div class="card h-100 p-4 shadow-sm">
                             <h4 class="fw-bold" class="mb-4">
@@ -244,7 +235,6 @@
                         </div>
                     </div>
 
-                    <!-- Keamanan Bersama -->
                     <div class="col-lg-6">
                         <div class="card h-100 p-4 shadow-sm">
                             <h4 class="fw-bold" class="mb-4">
@@ -268,24 +258,18 @@
                             </ul>
                         </div>
                     </div>
-
                 </div>
             </div>
         </section>
-        <!-- Akhir Tips dan Keamanan -->
-
 
     </main>
 
-    <!-- Scroll Top -->
     <a href="#" id="scroll-top" class="scroll-top d-flex align-items-center justify-content-center">
         <i class="bi bi-arrow-up-short"></i>
     </a>
 
-    <!-- Preloader -->
     <div id="preloader"></div>
 
-    <!-- Template JS -->
     <script src="{{ asset('template-user/assets/vendor/bootstrap/js/bootstrap.bundle.min.js') }}"></script>
     <script src="{{ asset('template-user/assets/vendor/aos/aos.js') }}"></script>
     <script src="{{ asset('template-user/assets/js/main.js') }}"></script>
