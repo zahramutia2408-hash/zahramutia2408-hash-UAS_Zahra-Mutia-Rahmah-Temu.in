@@ -16,7 +16,6 @@ class Report extends Model
         'type',
         'title',
         'description',
-        'private_details',
         'location',
         'incident_date',
         'image_path',

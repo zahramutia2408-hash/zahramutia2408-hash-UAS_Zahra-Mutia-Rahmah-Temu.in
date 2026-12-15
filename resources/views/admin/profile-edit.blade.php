@@ -5,20 +5,9 @@
 @section('content')
     <div class="page-header">
         <div class="page-block">
-            <div class="row align-items-center">
-                <div class="col-md-12">
-                    <div class="page-header-title">
-                        <h5 class="m-b-10">Edit Profil Admin</h5>
-                    </div>
-                    <ul class="breadcrumb">
-                        <li class="breadcrumb-item">
-                            <a href="{{ route('admin.dashboard') }}">Dashboard</a>
-                        </li>
-                        <li class="breadcrumb-item">
-                            <a href="{{ route('admin.profile.show') }}">Profil Admin</a>
-                        </li>
-                        <li class="breadcrumb-item" aria-current="page">Edit Profil</li>
-                    </ul>
+            <div class="col-md-12">
+                <div class="page-header-title">
+                    <h2 class="mb-0">Profil Admin</h2>
                 </div>
             </div>
         </div>
@@ -64,7 +53,7 @@
 
                         {{-- Kolom Ganti Foto --}}
                         <div class="mb-3">
-                            <label for="photo" class="form-label">Ganti Foto Profil</label>
+                            <label for="photo" class="form-label fw-bold">Ganti Foto Profil</label>
                             <input type="file" name="photo" id="photo" class="form-control"
                                 accept=".jpg,.jpeg,.png">
                             <small class="text-muted">
@@ -74,21 +63,21 @@
 
                         {{-- Nama Lengkap --}}
                         <div class="mb-3">
-                            <label for="name" class="form-label">Nama Lengkap</label>
+                            <label for="name" class="form-label fw-bold">Nama Lengkap</label>
                             <input type="text" name="name" id="name" class="form-control"
                                 value="{{ old('name', $user->name) }}" required>
                         </div>
 
                         {{-- NIM --}}
                         <div class="mb-3">
-                            <label for="nim" class="form-label">NIM</label>
+                            <label for="nim" class="form-label fw-bold">NIM</label>
                             <input type="text" name="nim" id="nim" class="form-control"
                                 value="{{ old('nim', $user->nim) }}" required>
                         </div>
 
                         {{-- Jenis Kelamin --}}
                         <div class="mb-3">
-                            <label for="gender" class="form-label">Jenis Kelamin</label>
+                            <label for="gender" class="form-label fw-bold">Jenis Kelamin</label>
                             <select name="gender" id="gender" class="form-select" required>
                                 <option value="">Pilih Jenis Kelamin</option>
                                 <option value="Laki-laki"
@@ -104,25 +93,25 @@
 
                         {{-- Email --}}
                         <div class="mb-3">
-                            <label for="email" class="form-label">Email</label>
+                            <label for="email" class="form-label fw-bold">Email</label>
                             <input type="email" name="email" id="email" class="form-control"
                                 value="{{ old('email', $user->email) }}" required>
                         </div>
 
                         {{-- Nomor Telepon --}}
                         <div class="mb-3">
-                            <label for="phone" class="form-label">Nomor Telepon</label>
+                            <label for="phone" class="form-label fw-bold">Nomor Telepon</label>
                             <input type="text" name="phone" id="phone" class="form-control"
                                 value="{{ old('phone', $user->phone) }}" required>
                         </div>
 
                         {{-- Tombol --}}
                         <div class="d-flex gap-2">
-                            <button type="submit" class="btn btn-primary">
+                            <button type="submit" class="btn btn-primary btn-sm">
                                 Simpan Perubahan
                             </button>
 
-                            <a href="{{ route('admin.profile.show') }}" class="btn btn-light">
+                            <a href="{{ route('admin.profile.show') }}" class="btn btn-sm btn-danger">
                                 Batal
                             </a>
                         </div>

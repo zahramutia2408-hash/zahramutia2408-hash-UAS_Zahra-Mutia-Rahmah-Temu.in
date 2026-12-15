@@ -56,12 +56,12 @@
 
                             <a href="{{ route('reports.create') }}" class="download-btn">
                                 <i class="bi bi-search"></i>
-                                <span>Laporkan Barang Hilang</span>
+                                <span>Laporkan Barang</span>
                             </a>
 
-                            <a href="{{ route('reports.create') }}" class="download-btn">
+                            <a href="{{ route('home') }}" class="download-btn">
                                 <i class="bi bi-box-seam"></i>
-                                <span>Laporkan Barang Ditemukan</span>
+                                <span>Katalog Barang </span>
                             </a>
 
                         </div>
@@ -77,6 +77,82 @@
         </section>
         <!-- End Hero Section -->
 
+        <!-- Menu Utama Cards -->
+        <section class="featured section">
+            <div class="container" data-aos="fade-up">
+
+                <div class="text-center section-title mb-4">
+                    <h2>Menu Utama Temu.in</h2>
+                    <p>Akses fitur utama Temu.in untuk melaporkan, mencari, dan memantau aktivitas barang hilang maupun
+                        ditemukan.</p>
+                </div>
+
+                <div class="container">
+                    <div class="row gy-4 justify-content-center">
+
+                        <!-- Riwayat Aktivitas -->
+                        <div class="col-md-4 col-lg-3" data-aos="fade-up" data-aos-delay="100">
+                            <div class="card h-100">
+                                <div class="img">
+                                    <img src="{{ asset('template-user/assets/img/cards-2.png') }}"
+                                        alt="Barang Ditemukan" class="img-fluid">
+                                    <div class="icon">
+                                        <i class="bi bi-box-seam"></i>
+                                    </div>
+                                </div>
+                                <h2 class="title">Riwayat Aktivitas</h2>
+                                <div class="p-3 pt-0">
+                                    <a href="{{ route('history.index') }}" class="btn btn-primary w-100">
+                                        Lihat Riwayat
+                                    </a>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Buat Laporan -->
+                        <div class="col-md-4 col-lg-3" data-aos="fade-up" data-aos-delay="200">
+                            <div class="card h-100">
+                                <div class="img">
+                                    <img src="{{ asset('template-user/assets/img/cards-6.png') }}"
+                                        alt="Riwayat Aktivitas" class="img-fluid">
+                                    <div class="icon">
+                                        <i class="bi bi-clock-history"></i>
+                                    </div>
+                                </div>
+                                <h2 class="title">Buat Laporan</h2>
+                                <div class="p-3 pt-0">
+                                    <a href="{{ route('reports.create') }}" class="btn btn-primary w-100">
+                                        Lihat Formulir
+                                    </a>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Katalog -->
+                        <div class="col-md-4 col-lg-3" data-aos="fade-up" data-aos-delay="300">
+                            <div class="card h-100">
+                                <div class="img">
+                                    <img src="{{ asset('template-user/assets/img/cards-4.png') }}" alt="Katalog Barang"
+                                        class="img-fluid">
+                                    <div class="icon">
+                                        <i class="bi bi-grid"></i>
+                                    </div>
+                                </div>
+                                <h2 class="title">Jelajahi Katalog</h2>
+                                <div class="p-3 pt-0">
+                                    <a href="{{ route('home') }}" class="btn btn-primary w-100">
+                                        Lihat Katalog
+                                    </a>
+                                </div>
+                            </div>
+                        </div>
+
+                    </div>
+                </div>
+
+        </section>
+        <!-- End Dashboard Cards -->
+
 
         <!-- Cara Kerja Temu.in -->
         <section class="featured section">
@@ -90,12 +166,13 @@
                 <div class="row g-4">
 
                     <div class="col-lg-3 col-md-6">
-                        <div class="card h-100 text-center p-1 shadow-sm">
+                        <div class="card h-100 text-center p-4 shadow-sm">
                             <div class="mb-4">
-                                <i class="bi bi-search" style="font-size: 42px; color: #142e6c;"></i>
+                                <i class="bi bi-file-earmark-text" style="font-size: 42px; color: #142e6c;"></i>
                             </div>
                             <h5 class="fw-bold">Buat laporan</h5>
-                            <p class="mb-0">Isi nama, ciri, lokasi, dan foto barang yang hilang atau kamu temukan.</p>
+                            <p class="mb-0">Isi nama, ciri, lokasi, dan foto barang yang hilang atau kamu temukan.
+                            </p>
                         </div>
                     </div>
 
@@ -136,104 +213,6 @@
             </div>
         </section>
         <!-- Akhir Cara Kerja Temu.in -->
-
-
-        <!-- Dashboard Cards -->
-        <section class="featured section">
-
-            <div class="container section-title" data-aos="fade-up">
-                <h2>Menu Utama</h2>
-                <p>Kelola laporan dan aktivitas barangmu melalui Temu.in.</p>
-            </div>
-
-            <div class="container">
-                <div class="row gy-4">
-
-                    <!-- Barang Hilang -->
-                    <div class="col-md-6 col-lg-3" data-aos="fade-up">
-                        <div class="card h-100">
-                            <div class="img">
-                                <img src="{{ asset('template-user/assets/img/cards-4.png') }}" alt="Barang Hilang"
-                                    class="img-fluid">
-                                <div class="icon">
-                                    <i class="bi bi-search"></i>
-                                </div>
-                            </div>
-                            <h2 class="title">Barang Hilang</h2>
-                            <p>Laporkan barang milikmu yang hilang agar dapat ditemukan kembali.</p>
-                            <div class="p-3 pt-0">
-                                <a href="{{ route('reports.create') }}" class="btn btn-primary w-100">
-                                    Buat Laporan
-                                </a>
-                            </div>
-                        </div>
-                    </div>
-
-                    <!-- Barang Ditemukan -->
-                    <div class="col-md-6 col-lg-3" data-aos="fade-up" data-aos-delay="100">
-                        <div class="card h-100">
-                            <div class="img">
-                                <img src="{{ asset('template-user/assets/img/cards-2.png') }}" alt="Barang Ditemukan"
-                                    class="img-fluid">
-                                <div class="icon">
-                                    <i class="bi bi-box-seam"></i>
-                                </div>
-                            </div>
-                            <h2 class="title">Barang Ditemukan</h2>
-                            <p>Laporkan barang yang kamu temukan agar pemiliknya dapat menemukannya.</p>
-                            <div class="p-3 pt-0">
-                                <a href="{{ route('reports.create') }}" class="btn btn-primary w-100">
-                                    Buat Laporan
-                                </a>
-                            </div>
-                        </div>
-                    </div>
-
-                    <!-- Riwayat -->
-                    <div class="col-md-6 col-lg-3" data-aos="fade-up" data-aos-delay="200">
-                        <div class="card h-100">
-                            <div class="img">
-                                <img src="{{ asset('template-user/assets/img/cards-6.png') }}"
-                                    alt="Riwayat Aktivitas" class="img-fluid">
-                                <div class="icon">
-                                    <i class="bi bi-clock-history"></i>
-                                </div>
-                            </div>
-                            <h2 class="title">Riwayat Aktivitas</h2>
-                            <p>Pantau seluruh aktivitas laporan dan klaim beserta statusnya.</p>
-                            <div class="p-3 pt-0">
-                                <a href="{{ route('history.index') }}" class="btn btn-primary w-100">
-                                    Lihat Riwayat
-                                </a>
-                            </div>
-                        </div>
-                    </div>
-
-                    <!-- Katalog -->
-                    <div class="col-md-6 col-lg-3" data-aos="fade-up" data-aos-delay="300">
-                        <div class="card h-100">
-                            <div class="img">
-                                <img src="{{ asset('template-user/assets/img/cards-4.png') }}" alt="Katalog Barang"
-                                    class="img-fluid">
-                                <div class="icon">
-                                    <i class="bi bi-grid"></i>
-                                </div>
-                            </div>
-                            <h2 class="title">Jelajahi Katalog</h2>
-                            <p>Lihat berbagai barang hilang dan ditemukan yang telah dipublikasikan.</p>
-                            <div class="p-3 pt-0">
-                                <a href="{{ route('home') }}" class="btn btn-primary w-100">
-                                    Lihat Katalog
-                                </a>
-                            </div>
-                        </div>
-                    </div>
-
-                </div>
-            </div>
-
-        </section>
-        <!-- End Dashboard Cards -->
 
 
         <!-- Tips dan Keamanan -->

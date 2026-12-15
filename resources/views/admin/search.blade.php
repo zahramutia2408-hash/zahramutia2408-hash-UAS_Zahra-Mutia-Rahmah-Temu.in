@@ -1,85 +1,16 @@
-<!DOCTYPE html>
-<html lang="id">
+@extends('layouts.admin')
 
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Pencarian Admin - Temu.in</title>
-    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+@section('title', 'Pencarian Global - Admin Temu.in')
 
-    <style>
-        body {
-            background-color: #f8f9fa;
-        }
+@section('content')
 
-        .search-section {
-            background: white;
-            border-radius: 12px;
-            padding: 20px;
-            margin-bottom: 24px;
-            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
-        }
-
-        .result-card {
-            border: 0;
-            border-radius: 10px;
-            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
-            height: 100%;
-        }
-
-        .result-card .card-body {
-            overflow-wrap: anywhere;
-        }
-    </style>
-</head>
-
-<body>
-
-    {{-- Navbar --}}
-    <nav class="navbar navbar-dark bg-dark">
-        <div class="container">
-            <a href="{{ route('admin.dashboard') }}" class="navbar-brand fw-bold">
-                Temu.in Admin
-            </a>
-
-            <a href="{{ route('admin.dashboard') }}" class="btn btn-outline-light btn-sm">
-                Dashboard Admin
-            </a>
-        </div>
-    </nav>
-
-    <main class="container py-4 py-md-5">
+    <div class="py-3">
 
         <h3 class="fw-bold mb-2">Pencarian Global</h3>
 
         <p class="text-muted mb-4">
             Cari data laporan, klaim, dan pengguna dalam satu tempat.
         </p>
-
-        {{-- Form pencarian --}}
-        <div class="search-section">
-            <form action="{{ route('admin.search') }}" method="GET">
-                <div class="row g-2">
-                    <div class="col-12 col-md-9">
-                        <input type="search" name="search" class="form-control"
-                            placeholder="Masukkan judul barang, nama, email, NIM, atau lokasi..." value="{{ $search }}"
-                            required>
-                    </div>
-
-                    <div class="col-6 col-md-2">
-                        <button type="submit" class="btn btn-primary w-100">
-                            Cari
-                        </button>
-                    </div>
-
-                    <div class="col-6 col-md-1">
-                        <a href="{{ route('admin.search') }}" class="btn btn-outline-secondary w-100">
-                            Reset
-                        </a>
-                    </div>
-                </div>
-            </form>
-        </div>
 
         @if ($search !== '')
 
@@ -105,13 +36,13 @@
                             <div class="d-flex flex-wrap justify-content-between gap-2">
                                 <h6 class="fw-bold mb-1">{{ $report->title }}</h6>
 
-                                <span class="badge
+                                <span
+                                    class="badge
                                             @if ($report->status === 'dipublikasikan') bg-success
-                                            @elseif ($report->status === 'menunggu') bg-warning text-dark
+                                            @elseif ($report->status === 'menunggu') bg-warning text-white
                                             @elseif ($report->status === 'ditolak') bg-danger
-                                            @else bg-secondary
-                                            @endif">
-                                    {{ ucfirst(str_replace('_', ' ', $report->status)) }}
+                                            @else bg-secondary @endif">
+                                    {{ $report->status === 'dipublikasikan' ? 'Disetujui' : ucfirst(str_replace('_', ' ', $report->status)) }}
                                 </span>
                             </div>
 
@@ -133,7 +64,7 @@
                                 {{ $report->incident_date->format('d-m-Y') }}
                             </p>
 
-                            <a href="{{ route('admin.reports') }}" class="btn btn-outline-primary btn-sm">
+                            <a href="{{ route('admin.reports') }}" class="btn btn-primary btn-sm">
                                 Buka Kelola Laporan
                             </a>
                         </div>
@@ -158,12 +89,12 @@
                                     {{ $claim->report->title ?? 'Laporan tidak tersedia' }}
                                 </h6>
 
-                                <span class="badge
+                                <span
+                                    class="badge
                                             @if ($claim->status === 'disetujui') bg-success
                                             @elseif ($claim->status === 'menunggu') bg-warning text-dark
                                             @elseif ($claim->status === 'ditolak') bg-danger
-                                            @else bg-secondary
-                                            @endif">
+                                            @else bg-secondary @endif">
                                     {{ ucfirst($claim->status) }}
                                 </span>
                             </div>
@@ -177,7 +108,7 @@
                                 {{ \Illuminate\Support\Str::limit($claim->proof_description, 120) }}
                             </p>
 
-                            <a href="{{ route('admin.claims') }}" class="btn btn-outline-primary btn-sm">
+                            <a href="{{ route('admin.claims') }}" class="btn btn-primary btn-sm">
                                 Buka Verifikasi Klaim
                             </a>
                         </div>
@@ -216,17 +147,13 @@
                     <p class="text-muted">Tidak ada pengguna yang cocok.</p>
                 @endforelse
             </section>
-
         @else
-
             <div class="alert alert-secondary text-center">
                 Masukkan kata kunci untuk mulai mencari data.
             </div>
 
         @endif
 
-    </main>
+    </div>
 
-</body>
-
-</html>
+@endsection

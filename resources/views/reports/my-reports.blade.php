@@ -156,7 +156,7 @@
                                             @if ($report->status === 'menunggu')
                                                 <span class="badge bg-warning text-dark">Menunggu Verifikasi</span>
                                             @elseif ($report->status === 'dipublikasikan')
-                                                <span class="badge bg-primary">Dipublikasikan</span>
+                                                <span class="badge bg-primary">Disetujui</span>
                                             @elseif ($report->status === 'dalam_klaim')
                                                 <span class="badge bg-info text-dark">Dalam Proses Klaim</span>
                                             @elseif ($report->status === 'selesai')
@@ -182,15 +182,14 @@
 
                     @empty
 
-                        <div class="col-12 text-center py-5">
+                        <div class="card border-0 shadow-sm rounded-4 text-center py-5 px-3 mx-auto"
+                            style="max-width: 410px;">
                             <i class="bi bi-clipboard-x display-3 text-secondary"></i>
 
-                            <h4 class="mt-3">Belum Ada Laporan</h4>
-
+                            <h4 class="mt-3 fw-bold">Riwayat Belum Ada</h4>
                             <p class="text-muted">
-                                Kamu belum pernah membuat laporan kehilangan atau penemuan.
+                                Kamu belum pernah membuat laporan.
                             </p>
-
                             <a href="{{ route('reports.create', ['type' => 'lost']) }}" class="btn btn-primary">
                                 Buat Laporan
                             </a>

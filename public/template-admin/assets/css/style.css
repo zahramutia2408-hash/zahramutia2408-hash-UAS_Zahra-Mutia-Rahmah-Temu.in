@@ -109,7 +109,7 @@ h2,
     --bs-dark-border-subtle: #adb5bd;
     --bs-white-rgb: 255, 255, 255;
     --bs-black-rgb: 0, 0, 0;
-    --bs-font-sans-serif: "Public Sans", sans-serif;
+    --bs-font-sans-serif: "Roboto", sans-serif;
     --bs-font-monospace:
         SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono",
         "Courier New", monospace;
@@ -16559,14 +16559,14 @@ pre[class*="language-"] > code {
     2. Custom css end
 ==========================  **/
 .pc-sidebar {
-    background: var(--pc-sidebar-background);
+    background: #000000;
     width: 260px;
     position: fixed;
     top: 0;
     bottom: 0;
     z-index: 1026;
     overflow: hidden;
-    box-shadow: var(--pc-sidebar-shadow);
+    box-shadow: 2px 0 12px rgba(0, 0, 0, 0.2);
 }
 .pc-sidebar .navbar-wrapper {
     width: 260px;
@@ -16633,7 +16633,7 @@ pre[class*="language-"] > code {
 .pc-sidebar .pc-link {
     display: block;
     padding: 10px 24px;
-    color: var(--pc-sidebar-color);
+    color: #ffffff;
     position: relative;
     font-size: 14px;
     font-weight: 400;
@@ -16654,10 +16654,10 @@ pre[class*="language-"] > code {
 }
 .pc-sidebar .pc-navbar > .pc-item.active > .pc-link {
     font-weight: 500;
-    color: var(--pc-sidebar-active-color);
+    color: #0d6efd;
 }
 .pc-sidebar .pc-navbar > .pc-item.active > .pc-link:before {
-    opacity: 0;
+    opacity: 1;
     background: var(--pc-sidebar-active-color);
 }
 .pc-sidebar .pc-navbar > .pc-item.active:not(.pc-hasmenu) > .pc-link::after {
@@ -23203,6 +23203,135 @@ select.form-control[data-multiselectsplitter-secondselect-selector] {
     right: 0;
 }
 
+/* Font judul Admin */
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+    font-family: "Raleway", sans-serif;
+}
+
+/* =====================================
+   STANDAR TABEL ADMIN TEMU.IN
+===================================== */
+
+.table {
+    font-size: 13px;
+    vertical-align: middle;
+}
+
+.table thead th {
+    font-size: 13px;
+    font-weight: 600;
+    padding: 12px 10px;
+    white-space: nowrap;
+}
+
+.table tbody td {
+    font-size: 13px;
+    padding: 12px 10px;
+}
+
+.table .badge {
+    font-size: 12px;
+    font-weight: 600;
+    padding: 6px 10px;
+    border-radius: 5px;
+}
+
+.table .btn {
+    font-size: 12px;
+    font-weight: 600;
+    padding: 6px 12px;
+    border-radius: 5px;
+}
+
+/* Badge Jenis Barang */
+.badge-lost {
+    background-color: #dc3545;
+    color: #ffffff;
+}
+
+.badge-found {
+    background-color: #198754;
+    color: #ffffff;
+}
+
+/* Badge Status Laporan */
+.badge-waiting {
+    background-color: #f5c542;
+    color: #212529;
+}
+
+.badge-published {
+    background-color: #0d6efd;
+    color: #ffffff;
+}
+
+.badge-claim {
+    background-color: #0dcaf0;
+    color: #212529;
+}
+
+.badge-rejected {
+    background-color: #dc3545;
+    color: #ffffff;
+}
+
+.badge-completed {
+    background-color: #6c757d;
+    color: #ffffff;
+}
+
+/* Tombol Aksi Admin */
+.btn-admin-approve {
+    background-color: #0d6efd;
+    border-color: #0d6efd;
+    color: #ffffff;
+    font-size: 12px;
+    font-weight: 600;
+    padding: 6px 12px;
+    border-radius: 5px;
+}
+
+.btn-admin-approve:hover {
+    background-color: #0b5ed7;
+    border-color: #0b5ed7;
+    color: #ffffff;
+}
+
+.btn-admin-reject {
+    background-color: #dc3545;
+    border-color: #dc3545;
+    color: #ffffff;
+    font-size: 12px;
+    font-weight: 600;
+    padding: 6px 12px;
+    border-radius: 5px;
+}
+
+.btn-admin-reject:hover {
+    background-color: #bb2d3b;
+    border-color: #bb2d3b;
+    color: #ffffff;
+}
+
+/* Dashboard Admin Statistic Cards */
+.dashboard-stat-card {
+    height: 100%;
+    min-height: 175px;
+    border: none;
+    border-radius: 12px;
+    box-shadow: 0 4px 12px rgba(27, 46, 94, 0.12);
+    transition: all 0.2s ease;
+}
+
+.dashboard-stat-card:hover {
+    box-shadow: 0 6px 18px rgba(27, 46, 94, 0.18);
+    transform: translateY(-3px);
+}
 /**  =====================
   23. Icon layouts css end
 ==========================  **/

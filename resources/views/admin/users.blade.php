@@ -20,7 +20,7 @@
 
                 <div class="col-md-12">
                     <div class="page-header-title">
-                        <h2 class="mb-0">Manajemen Pengguna</h2>
+                        <h2 class="mb-0">Kelola Pengguna</h2>
                     </div>
                 </div>
             </div>
@@ -30,19 +30,17 @@
     <div class="row">
         <div class="col-sm-12">
 
-            <p class="text-muted mb-3">
-                Daftar seluruh akun yang terdaftar di Temu.in.
-            </p>
+            <h5 class="mb-3">Daftar Akun Pengguna yang Terdaftar</h5>
 
             <div class="card border-0 shadow-sm">
                 <div class="card-body">
 
                     <div class="table-responsive">
-                        <table class="table table-hover align-middle">
+                        <table class="table table-bordered table-hover align-middle">
                             <thead class="table-dark">
                                 <tr>
                                     <th>No.</th>
-                                    <th>Nama</th>
+                                    <th>Nama Pengguna</th>
                                     <th>NIM</th>
                                     <th>Email</th>
                                     <th>No. HP</th>
@@ -63,9 +61,9 @@
 
                                         <td>
                                             @if ($user->role === 'admin')
-                                                <span class="badge bg-dark">Admin</span>
+                                                <span>Admin</span>
                                             @else
-                                                <span class="badge bg-primary">Pengguna</span>
+                                                <span>User</span>
                                             @endif
                                         </td>
 
@@ -74,12 +72,12 @@
                                         <td>
                                             <div class="d-flex gap-2">
 
-                                                <a href="{{ route('admin.users.edit', $user->id) }}"
-                                                    class="btn btn-primary btn-sm">
-                                                    Edit
-                                                </a>
+                                                @if ($user->id !== auth()->id())
+                                                    <a href="{{ route('admin.users.edit', $user->id) }}"
+                                                        class="btn btn-primary btn-sm">
+                                                        Edit
+                                                    </a>
 
-                                                @if ($user->role !== 'admin')
                                                     <form action="{{ route('admin.users.delete', $user->id) }}"
                                                         method="POST"
                                                         onsubmit="return confirm('Yakin ingin menghapus akun {{ $user->name }}? Laporan dan klaim miliknya juga akan terhapus.')">
@@ -92,6 +90,10 @@
                                                         </button>
                                                     </form>
                                                 @else
+                                                    <button type="button" class="btn btn-secondary btn-sm" disabled>
+                                                        Edit
+                                                    </button>
+
                                                     <button type="button" class="btn btn-secondary btn-sm" disabled>
                                                         Hapus
                                                     </button>

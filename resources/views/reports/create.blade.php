@@ -122,14 +122,6 @@
 
                                     <div class="mb-3">
                                         <label class="form-label fw-semibold">
-                                            Detail Khusus <span class="text-danger">*</span>
-                                        </label>
-                                        <textarea name="private_details" class="form-control" rows="3"
-                                            placeholder="Informasi khusus untuk verifikasi pemilik barang" required>{{ old('private_details') }}</textarea>
-                                    </div>
-
-                                    <div class="mb-3">
-                                        <label class="form-label fw-semibold">
                                             Lokasi Kejadian <span class="text-danger">*</span>
                                         </label>
                                         <input type="text" name="location" class="form-control"

@@ -5,8 +5,10 @@ namespace App\Http\Controllers;
 use App\Models\User;
 use App\Models\Report;
 use App\Models\Claim;
+use App\Models\Category;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
+
 
 
 class AdminController extends Controller
@@ -52,6 +54,47 @@ class AdminController extends Controller
             ->get();
 
         return view('admin.reports', compact('reports'));
+    }
+
+    public function createReport()
+    {
+        $categories = Category::where('name', '!=', 'Lainnya')
+            ->orderBy('name')
+            ->get();
+
+        $categories->push(Category::where('name', 'Lainnya')->first());
+
+        return view('admin.reports-create', compact('categories'));
+    }
+
+    public function storeReport(Request $request)
+    {
+        $validated = $request->validate([
+            'type' => 'required|in:lost,found',
+            'category_id' => 'required|exists:categories,id',
+            'title' => 'required|string|max:255',
+            'description' => 'required|string',
+            'location' => 'required|string|max:255',
+            'incident_date' => 'required|date',
+            'image' => 'required|image|mimes:jpg,jpeg,png|max:2048',
+        ]);
+
+        $imagePath = $request->file('image')->store('reports', 'public');
+
+        Report::create([
+            'user_id' => auth()->id(),
+            'category_id' => $validated['category_id'],
+            'type' => $validated['type'],
+            'title' => $validated['title'],
+            'description' => $validated['description'],
+            'location' => $validated['location'],
+            'incident_date' => $validated['incident_date'],
+            'image_path' => $imagePath,
+            'status' => 'dipublikasikan',
+        ]);
+
+        return redirect()->route('admin.reports')
+            ->with('success', 'Laporan berhasil ditambahkan dan langsung dipublikasikan.');
     }
 
 
@@ -204,6 +247,11 @@ class AdminController extends Controller
 
     public function editUser($id)
     {
+        // Admin tidak boleh mengedit akun sendiri
+        if ((int) $id === auth()->id()) {
+            abort(403, 'Anda tidak dapat mengedit akun sendiri melalui Kelola Pengguna.');
+        }
+
         $user = User::findOrFail($id);
 
         return view('admin.users-edit', compact('user'));
@@ -211,6 +259,11 @@ class AdminController extends Controller
 
     public function updateUser(Request $request, $id)
     {
+        // Admin tidak boleh mengubah data atau role akun sendiri
+        if ((int) $id === auth()->id()) {
+            abort(403, 'Anda tidak dapat mengubah akun sendiri melalui Kelola Pengguna.');
+        }
+
         $user = User::findOrFail($id);
 
         $validated = $request->validate([

@@ -5,8 +5,10 @@
 @section('content')
     <div class="page-header">
         <div class="page-block">
-            <div class="page-header-title">
-                <h5 class="m-b-10">Profil Admin</h5>
+            <div class="col-md-12">
+                <div class="page-header-title">
+                    <h2 class="mb-0">Profil Admin</h2>
+                </div>
             </div>
         </div>
     </div>
@@ -41,31 +43,31 @@
                     </div>
 
                     <div class="mb-3">
-                        <label class="form-label">Nama Lengkap</label>
-                        <p class="form-control-plaintext">{{ $user->name }}</p>
+                        <label class="form-label fw-bold">Nama Lengkap</label>
+                        <p class="form-control bg-white">{{ $user->name }}</p>
                     </div>
 
                     <div class="mb-3">
-                        <label class="form-label">NIM</label>
-                        <p class="form-control-plaintext">{{ $user->nim }}</p>
+                        <label class="form-label fw-bold">NIM</label>
+                        <p class="form-control bg-white">{{ $user->nim }}</p>
                     </div>
 
                     <div class="mb-3">
-                        <label class="form-label">Jenis Kelamin</label>
-                        <p class="form-control-plaintext">{{ $user->gender }}</p>
+                        <label class="form-label fw-bold">Jenis Kelamin</label>
+                        <p class="form-control bg-white">{{ $user->gender }}</p>
                     </div>
 
                     <div class="mb-3">
-                        <label class="form-label">Email</label>
-                        <p class="form-control-plaintext">{{ $user->email }}</p>
+                        <label class="form-label fw-bold">Email</label>
+                        <p class="form-control bg-white">{{ $user->email }}</p>
                     </div>
 
                     <div class="mb-3">
-                        <label class="form-label">Nomor Telepon</label>
-                        <p class="form-control-plaintext">{{ $user->phone }}</p>
+                        <label class="form-label fw-bold">Nomor Telepon</label>
+                        <p class="form-control bg-white">{{ $user->phone }}</p>
                     </div>
 
-                    <a href="{{ route('admin.profile.edit') }}" class="btn btn-primary">
+                    <a href="{{ route('admin.profile.edit') }}" class="btn btn-primary btn-sm">
                         <i class="ti ti-edit"></i> Edit Profil
                     </a>
                 </div>

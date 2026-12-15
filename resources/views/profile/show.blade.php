@@ -35,16 +35,20 @@
         }
 
         .profile-label {
-            color: #6c757d;
-            font-size: 12px;
-            font-weight: 600;
+            color: #142e6c;
+            font-size: 14px;
+            font-weight: 700;
             margin-bottom: 5px;
-            text-transform: uppercase;
+            text-transform: none;
         }
 
         .profile-value {
             font-weight: 500;
             overflow-wrap: anywhere;
+            border: 1px solid #dee2e6;
+            border-radius: 6px;
+            padding: 10px 12px;
+            background-color: #ffffff;
         }
     </style>
 </head>
@@ -96,35 +100,27 @@
                                 <hr>
 
                                 <div class="mb-3">
-                                    <div class="profile-label">Nama Lengkap</div>
+                                    <div class="profile-label fw-bold">Nama Lengkap</div>
                                     <div class="profile-value">{{ $user->name }}</div>
                                 </div>
 
-                                <hr>
-
                                 <div class="mb-3">
-                                    <div class="profile-label">NIM</div>
+                                    <div class="profile-label fw-bold">NIM</div>
                                     <div class="profile-value">{{ $user->nim ?: '-' }}</div>
                                 </div>
 
-                                <hr>
-
                                 <div class="mb-3">
-                                    <div class="profile-label">Jenis Kelamin</div>
+                                    <div class="profile-label fw-bold">Jenis Kelamin</div>
                                     <div class="profile-value">{{ $user->gender ?: '-' }}</div>
                                 </div>
 
-                                <hr>
-
                                 <div class="mb-3">
-                                    <div class="profile-label">Email</div>
+                                    <div class="profile-label fw-bold">Email</div>
                                     <div class="profile-value">{{ $user->email }}</div>
                                 </div>
 
-                                <hr>
-
                                 <div class="mb-4">
-                                    <div class="profile-label">Nomor HP</div>
+                                    <div class="profile-label fw-bold">Nomor HP</div>
                                     <div class="profile-value">{{ $user->phone ?: '-' }}</div>
                                 </div>
 

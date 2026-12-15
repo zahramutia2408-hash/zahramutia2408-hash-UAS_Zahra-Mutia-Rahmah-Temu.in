@@ -9,8 +9,11 @@
 
     <link rel="icon" href="{{ asset('template-admin/assets/images/favicon.svg') }}" type="image/x-icon">
 
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
     <link rel="stylesheet"
-        href="https://fonts.googleapis.com/css2?family=Public+Sans:wght@300;400;500;600;700&display=swap"
+        href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500;600;700&family=Raleway:wght@400;500;600;700;800&display=swap"
         id="main-font-link">
 
     <link rel="stylesheet" href="{{ asset('template-admin/assets/fonts/tabler-icons.min.css') }}">
@@ -32,9 +35,9 @@
                 <a href="{{ route('admin.dashboard') }}" class="b-brand d-flex align-items-center text-decoration-none">
 
                     <img src="{{ asset('images/logo-temu.jpeg') }}" alt="Logo Temu.in"
-                        style="width: 50px; height: 50px; object-fit: contain;">
+                        style="width: 40px; height: 40px; object-fit: cover; border-radius: 50%;">
 
-                    <span class="ms-2 fw-bold text-dark" style="font-size: 20px;">
+                    <span class="ms-2 fw-bold text-white" style="font-size: 20px;">
                         Temu.in
                     </span>
 
@@ -48,11 +51,6 @@
                             <span class="pc-micon"><i class="ti ti-dashboard"></i></span>
                             <span class="pc-mtext">Dashboard</span>
                         </a>
-                    </li>
-
-                    <li class="pc-item pc-caption">
-                        <label>Manajemen</label>
-                        <i class="ti ti-settings"></i>
                     </li>
 
                     <li class="pc-item">
@@ -108,8 +106,7 @@
                                 <div class="form-group mb-0 d-flex align-items-center">
                                     <i data-feather="search"></i>
                                     <input type="search" name="search" class="form-control border-0 shadow-none"
-                                        placeholder="Cari laporan, klaim, atau pengguna..."
-                                        value="{{ request('search') }}">
+                                        placeholder="Cari laporan, klaim..." value="{{ request('search') }}">
                                 </div>
                             </form>
                         </div>
@@ -119,22 +116,26 @@
                         <form action="{{ route('admin.search') }}" method="GET" class="header-search">
                             <i data-feather="search" class="icon-search"></i>
                             <input type="search" name="search" class="form-control"
-                                placeholder="Cari laporan, klaim, atau pengguna..." value="{{ request('search') }}">
+                                placeholder="Cari laporan, klaim..." value="{{ request('search') }}">
                         </form>
                     </li>
                 </ul>
             </div>
 
+            {{-- Profile admin --}}
+
             <div class="ms-auto">
                 <ul class="list-unstyled">
                     <li class="dropdown pc-h-item header-user-profile">
-                        <a class="pc-head-link dropdown-toggle arrow-none me-0" data-bs-toggle="dropdown"
+                        <a class="pc-head-link dropdown-toggle arrow-none me-0 d-flex align-items-center px-3 py-2"
+                            style="border: 1px solid #000000; border-radius: 8px;" data-bs-toggle="dropdown"
                             href="#" role="button" aria-expanded="false" data-bs-auto-close="outside">
 
                             <i class="ti ti-user me-2" style="font-size: 20px; color: #0d6efd;"></i>
 
                             <span>{{ Auth::user()->name }}</span>
                         </a>
+
 
                         <div class="dropdown-menu dropdown-user-profile dropdown-menu-end pc-h-dropdown">
                             <div class="dropdown-header">

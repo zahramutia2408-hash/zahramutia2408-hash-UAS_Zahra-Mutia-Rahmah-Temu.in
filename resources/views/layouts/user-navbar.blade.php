@@ -22,7 +22,6 @@
                     </a>
                 </li>
 
-
                 <li>
                     <a href="{{ route('reports.create') }}"
                         class="{{ request()->routeIs('reports.create') ? 'active' : '' }}">
@@ -31,25 +30,11 @@
                 </li>
 
 
-                <li class="dropdown">
-                    <a href="#">
-                        <span>Riwayat</span>
-                        <i class="bi bi-chevron-down toggle-dropdown"></i>
+                <li>
+                    <a href="{{ route('history.index') }}"
+                        class="{{ request()->routeIs('history.index') ? 'active' : '' }}">
+                        Riwayat
                     </a>
-                    <ul>
-                        <li>
-                            <a href="{{ route('reports.my') }}"
-                                class="{{ request()->routeIs('reports.my') ? 'active' : '' }}">
-                                Riwayat Laporan
-                            </a>
-                        </li>
-                        <li>
-                            <a href="{{ route('history.index') }}"
-                                class="{{ request()->routeIs('history.index') ? 'active' : '' }}">
-                                Riwayat Klaim
-                            </a>
-                        </li>
-                    </ul>
                 </li>
 
                 <li>

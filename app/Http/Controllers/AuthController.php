@@ -52,7 +52,15 @@ class AuthController extends Controller
                 return redirect()->route('admin.dashboard');
             }
 
-            return redirect()->route('dashboard');
+            if (auth()->user()->role === 'user') {
+                return redirect()->route('dashboard');
+            }
+
+            Auth::logout();
+
+            return redirect()->route('login')->withErrors([
+                'email' => 'Role akun tidak dikenali.',
+            ]);
         }
 
         return back()->withErrors([

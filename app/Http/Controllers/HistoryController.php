@@ -19,7 +19,7 @@ class HistoryController extends Controller
             });
 
         // Mengambil seluruh klaim milik pengguna
-        $claims = Claim::with('report')
+        $claims = Claim::with('report.category')
             ->where('user_id', auth()->id())
             ->get()
             ->map(function ($claim) {
