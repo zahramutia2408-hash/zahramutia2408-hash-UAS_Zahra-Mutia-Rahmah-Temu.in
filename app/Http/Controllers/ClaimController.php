@@ -22,7 +22,7 @@ class ClaimController extends Controller
             abort(403, 'Kamu tidak dapat mengklaim barang milik sendiri.');
         }
 
-        return view('user.claims-create', compact('report'));
+        return view('user.claim-create', compact('report'));
     }
 
     // Menyimpan pengajuan klaim

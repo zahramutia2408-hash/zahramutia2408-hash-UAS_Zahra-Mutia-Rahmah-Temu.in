@@ -51,7 +51,7 @@
 
                         <div class="d-flex mt-4 justify-content-center justify-content-md-start gap-3 flex-wrap">
 
-                            <a href="{{ route('reports.create') }}" class="download-btn">
+                            <a href="{{ route('user.reports.create') }}" class="download-btn">
                                 <i class="bi bi-search"></i>
                                 <span>Laporkan Barang</span>
                             </a>
@@ -99,7 +99,7 @@
                                 </div>
                                 <h2 class="title">Riwayat Aktivitas</h2>
                                 <div class="p-3 pt-0">
-                                    <a href="{{ route('history.index') }}" class="btn btn-primary w-100">
+                                    <a href="{{ route('user.history.index') }}" class="btn btn-primary w-100">
                                         Lihat Riwayat
                                     </a>
                                 </div>
@@ -118,7 +118,7 @@
                                 </div>
                                 <h2 class="title">Buat Laporan</h2>
                                 <div class="p-3 pt-0">
-                                    <a href="{{ route('reports.create') }}" class="btn btn-primary w-100">
+                                    <a href="{{ route('user.reports.create') }}" class="btn btn-primary w-100">
                                         Lihat Formulir
                                     </a>
                                 </div>

@@ -20,14 +20,20 @@
 
                 <div class="col-md-12">
                     <div class="page-header-title">
-                        <h2 class="mb-0">Dashboard Admin</h2>
+                        <h2 class="fw-bold mb-2">
+                            Halo, {{ Auth::user()->name }}!
+                        </h2>
+                        <h5 class="mb-3">Selamat datang di dashboard Temu.in.
+                            Kelola laporan barang hilang dan ditemukan,
+                            pantau pengajuan klaim serta konfirmasi penemuan,
+                            dan bantu proses pengembalian barang kepada pemiliknya.
+                        </h5>
                     </div>
                 </div>
             </div>
         </div>
     </div>
 
-    <!-- [ breadcrumb ] end -->
     <!-- [ Main Content ] start -->
     <div class="row">
         <!-- [ sample-page ] start -->

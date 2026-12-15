@@ -14,7 +14,7 @@ Route::get('/', function () {
     if (auth()->check()) {
         return auth()->user()->role === 'admin'
             ? redirect()->route('admin.dashboard')
-            : redirect()->route('dashboard');
+            : redirect()->route('user.dashboard');
     }
 
     return redirect()->route('login');
@@ -50,45 +50,48 @@ Route::post('/logout', [AuthController::class, 'logout'])
     ->name('logout');
 
 // HALAMAN KHUSUS USER
-Route::middleware(['auth', 'role:user'])->group(function () {
+Route::middleware(['auth', 'role:user'])
+    ->name('user.')
+    ->group(function () {
 
-    Route::get('/dashboard', function () {
-        return view('user.dashboard');
-    })->name('dashboard');
+        Route::get('/dashboard', function () {
+            return view('user.dashboard');
+        })->name('dashboard');
 
-    Route::get('/my-reports', [ReportController::class, 'myReports'])
-        ->name('reports.my');
+        Route::get('/my-reports', [ReportController::class, 'myReports'])
+            ->name('reports.my');
 
-    Route::get('/reports/create', [ReportController::class, 'create'])
-        ->name('reports.create');
+        Route::get('/reports/create', [ReportController::class, 'create'])
+            ->name('reports.create');
 
-    Route::post('/reports', [ReportController::class, 'store'])
-        ->name('reports.store');
+        Route::post('/reports', [ReportController::class, 'store'])
+            ->name('reports.store');
 
-    Route::get('/reports/{report_id}/claim', [ClaimController::class, 'create'])
-        ->name('claims.create');
+        Route::get('/reports/{report_id}/claim', [ClaimController::class, 'create'])
+            ->name('claims.create');
 
-    Route::post('/reports/{report_id}/claim', [ClaimController::class, 'store'])
-        ->name('claims.store');
+        Route::post('/reports/{report_id}/claim', [ClaimController::class, 'store'])
+            ->name('claims.store');
 
-    Route::get('/history', [HistoryController::class, 'index'])
-        ->name('history.index');
+        Route::get('/history', [HistoryController::class, 'index'])
+            ->name('history.index');
 
-    Route::get('/profile', [ProfileController::class, 'show'])
-        ->name('profile.show');
+        Route::get('/profile', [ProfileController::class, 'show'])
+            ->name('profile.show');
 
-    Route::get('/profile/edit', [ProfileController::class, 'edit'])
-        ->name('profile.edit');
+        Route::get('/profile/edit', [ProfileController::class, 'edit'])
+            ->name('profile.edit');
 
-    Route::put('/profile', [ProfileController::class, 'update'])
-        ->name('profile.update');
+        Route::put('/profile', [ProfileController::class, 'update'])
+            ->name('profile.update');
 
-    Route::get('/reports/{report_id}/confirmation', [ConfirmationController::class, 'create'])
-        ->name('confirmations.create');
+        Route::get('/reports/{report_id}/confirmation', [ConfirmationController::class, 'create'])
+            ->name('confirmations.create');
 
-    Route::post('/reports/{report_id}/confirmation', [ConfirmationController::class, 'store'])
-        ->name('confirmations.store');
-});
+        Route::post('/reports/{report_id}/confirmation', [ConfirmationController::class, 'store'])
+            ->name('confirmations.store');
+
+    });
 
 // HALAMAN KHUSUS ADMIN
 

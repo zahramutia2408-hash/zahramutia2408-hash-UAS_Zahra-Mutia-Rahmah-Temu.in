@@ -27,7 +27,7 @@
         <div class="container py-5">
 
             @if (request('from') === 'my-reports')
-                <a href="{{ route('reports.my') }}" class="btn btn-outline-secondary mb-4">
+                <a href="{{ route('user.reports.my') }}" class="btn btn-outline-secondary mb-4">
                     &larr; Kembali ke Riwayat Laporan
                 </a>
             @else
@@ -109,7 +109,7 @@
 
                                 @auth
                                     @if (auth()->id() !== $report->user_id)
-                                        <a href="{{ route('claims.create', $report->id) }}" class="btn btn-success">
+                                        <a href="{{ route('user.claims.create', $report->id) }}" class="btn btn-success">
                                             Ajukan Klaim Barang
                                         </a>
                                     @else
@@ -127,7 +127,8 @@
 
                                 @auth
                                     @if (auth()->id() !== $report->user_id)
-                                        <a href="{{ route('confirmations.create', $report->id) }}" class="btn btn-success">
+                                        <a href="{{ route('user.confirmations.create', $report->id) }}"
+                                            class="btn btn-success">
                                             Saya Menemukan Barang Ini
                                         </a>
                                     @else

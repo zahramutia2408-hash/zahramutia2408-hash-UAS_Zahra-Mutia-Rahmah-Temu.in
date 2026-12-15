@@ -65,7 +65,7 @@
                                     </div>
                                 @endif
 
-                                <form action="{{ route('profile.update') }}" method="POST"
+                                <form action="{{ route('user.profile.update') }}" method="POST"
                                     enctype="multipart/form-data">
                                     @csrf
                                     @method('PUT')
@@ -150,7 +150,7 @@
                                             Simpan Perubahan
                                         </button>
 
-                                        <a href="{{ route('profile.show') }}" class="btn btn-outline-secondary">
+                                        <a href="{{ route('user.profile.show') }}" class="btn btn-outline-secondary">
                                             Batal
                                         </a>
                                     </div>

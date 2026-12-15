@@ -55,18 +55,18 @@
                         </div>
                     @endif
 
-                    <form action="{{ route('confirmations.store', $report->id) }}" method="POST"
+                    <form action="{{ route('user.confirmations.store', $report->id) }}" method="POST"
                         enctype="multipart/form-data">
                         @csrf
 
                         <div class="mb-3">
                             <label class="form-label fw-semibold">
-                                Deskripsi Penemuan <span class="text-danger">*</span>
+                                Deskripsi Temuan <span class="text-danger">*</span>
                             </label>
                             <textarea name="proof_description" class="form-control" rows="5"
                                 placeholder="Jelaskan kapan, di mana, dan bagaimana kamu menemukan barang tersebut..." required>{{ old('proof_description') }}</textarea>
                             <small class="text-muted">
-                                Sertakan lokasi penemuan, waktu, dan kondisi barang.
+                                Sertakan lokasi temuan, waktu, dan kondisi barang.
                             </small>
                         </div>
 

@@ -64,7 +64,7 @@ class AuthController extends Controller
             }
 
             if ($role === 'user') {
-                return redirect()->route('dashboard');
+                return redirect()->route('user.dashboard');
             }
 
             Auth::logout();

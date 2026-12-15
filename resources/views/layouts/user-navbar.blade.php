@@ -1,6 +1,6 @@
 <header id="header" class="header d-flex align-items-center fixed-top">
     <div class="container-fluid container-xl position-relative d-flex align-items-center justify-content-between">
-        <a href="{{ route('dashboard') }}" class="logo d-flex align-items-center">
+        <a href="{{ route('user.dashboard') }}" class="logo d-flex align-items-center">
             <img src="{{ asset('images/logo-temu.jpeg') }}" alt="Logo Temu.in"
                 style="max-width: 220px; border-radius: 50%;">
             <h1 class="sitename">Temu.in</h1>
@@ -8,7 +8,8 @@
         <nav id="navmenu" class="navmenu">
             <ul>
                 <li>
-                    <a href="{{ route('dashboard') }}" class="{{ request()->routeIs('dashboard') ? 'active' : '' }}">
+                    <a href="{{ route('user.dashboard') }}"
+                        class="{{ request()->routeIs('dashboard') ? 'active' : '' }}">
                         Dashboard
                     </a>
                 </li>
@@ -20,22 +21,22 @@
                 </li>
 
                 <li>
-                    <a href="{{ route('reports.create') }}"
-                        class="{{ request()->routeIs('reports.create') ? 'active' : '' }}">
+                    <a href="{{ route('user.reports.create') }}"
+                        class="{{ request()->routeIs('user.reports.create') ? 'active' : '' }}">
                         Buat Laporan
                     </a>
                 </li>
 
                 <li>
-                    <a href="{{ route('history.index') }}"
-                        class="{{ request()->routeIs('history.index') ? 'active' : '' }}">
+                    <a href="{{ route('user.history.index') }}"
+                        class="{{ request()->routeIs('user.history.index') ? 'active' : '' }}">
                         Riwayat
                     </a>
                 </li>
 
                 <li>
-                    <a href="{{ route('profile.show') }}"
-                        class="{{ request()->routeIs('profile.*') ? 'active' : '' }}">
+                    <a href="{{ route('user.profile.show') }}"
+                        class="{{ request()->routeIs('user.profile.*') ? 'active' : '' }}">
                         Profil
                     </a>
                 </li>

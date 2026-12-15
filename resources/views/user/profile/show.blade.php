@@ -122,7 +122,7 @@
                                     <div class="profile-value">{{ $user->phone ?: '-' }}</div>
                                 </div>
 
-                                <a href="{{ route('profile.edit') }}" class="btn btn-primary w-100">
+                                <a href="{{ route('user.profile.edit') }}" class="btn btn-primary w-100">
                                     <i class="bi bi-pencil-square me-1"></i>
                                     Edit Profil
                                 </a>

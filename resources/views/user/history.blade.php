@@ -56,10 +56,11 @@
                                     @php
                                         $image = null;
 
-                                        if ($activity->activity_type === 'klaim') {
+                                        if (
+                                            $activity->activity_type === 'klaim' ||
+                                            $activity->activity_type === 'konfirmasi'
+                                        ) {
                                             $image = $activity->report->image_path ?? null;
-                                        } elseif ($activity->activity_type === 'konfirmasi') {
-                                            $image = $activity->proof_image;
                                         } else {
                                             $image = $activity->image_path;
                                         }
@@ -110,7 +111,7 @@
                                             Pengajuan Klaim
                                         @elseif ($activity->activity_type === 'konfirmasi')
                                             <i class="bi bi-search me-2"></i>
-                                            Konfirmasi Penemuan
+                                            Konfirmasi Temuan
                                         @elseif ($activity->activity_type === 'laporan')
                                             <i class="bi bi-file-earmark-text me-6"></i>
                                             @if ($activity->type === 'lost')

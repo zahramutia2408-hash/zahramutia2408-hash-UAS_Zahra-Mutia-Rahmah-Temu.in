@@ -54,7 +54,7 @@
                         </div>
                     @endif
 
-                    <form action="{{ route('claims.store', $report->id) }}" method="POST"
+                    <form action="{{ route('user.claims.store', $report->id) }}" method="POST"
                         enctype="multipart/form-data">
                         @csrf
 

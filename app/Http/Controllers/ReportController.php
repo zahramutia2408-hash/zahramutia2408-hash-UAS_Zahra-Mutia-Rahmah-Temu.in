@@ -53,7 +53,7 @@ class ReportController extends Controller
             'status' => 'menunggu',
         ]);
 
-        return redirect()->route('reports.create')
+        return redirect()->route('user.reports.create')
             ->with('success', 'Laporan berhasil dikirim!');
     }
 
