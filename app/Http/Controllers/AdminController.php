@@ -5,26 +5,27 @@ namespace App\Http\Controllers;
 use App\Models\User;
 use App\Models\Report;
 use App\Models\Claim;
+use App\Models\Confirmation;
 use App\Models\Category;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
 
-
-
 class AdminController extends Controller
 {
-
+    /// DASHBOARD
     public function index()
     {
+        // hanya akun role 'user' yg terhitung
         $totalUsers = User::where('role', 'user')->count();
 
         $totalReports = Report::count();
 
+        // Laporan yg masih menunggu kepastian admin
         $pendingReports = Report::where('status', 'menunggu')->count();
 
         $totalClaims = Claim::count();
 
-        // Data jumlah laporan per bulan pada tahun berjalan
+        // Data jumlah laporan per bulan
         $monthlyReports = Report::selectRaw('MONTH(created_at) as month, COUNT(*) as total')
             ->whereYear('created_at', now()->year)
             ->groupBy(DB::raw('MONTH(created_at)'))
@@ -46,7 +47,9 @@ class AdminController extends Controller
         ));
     }
 
+    /// KELOLA LAPORAN
 
+    // Menampilkan semua laporan (terbaru diatas)
     public function reports()
     {
         $reports = Report::with(['user', 'category'])
@@ -56,6 +59,7 @@ class AdminController extends Controller
         return view('admin.reports', compact('reports'));
     }
 
+    // Menampilkan form tambah lamporan oleh admin
     public function createReport()
     {
         $categories = Category::where('name', '!=', 'Lainnya')
@@ -67,8 +71,10 @@ class AdminController extends Controller
         return view('admin.reports-create', compact('categories'));
     }
 
+    // Menyimpan laporan baru dari admin
     public function storeReport(Request $request)
     {
+        // validasi dijalankan server (gagal = kembali ke form)
         $validated = $request->validate([
             'type' => 'required|in:lost,found',
             'category_id' => 'required|exists:categories,id',
@@ -81,6 +87,7 @@ class AdminController extends Controller
 
         $imagePath = $request->file('image')->store('reports', 'public');
 
+        // status ditentukan di server bukan dari form
         Report::create([
             'user_id' => auth()->id(),
             'category_id' => $validated['category_id'],
@@ -97,7 +104,7 @@ class AdminController extends Controller
             ->with('success', 'Laporan berhasil ditambahkan dan langsung dipublikasikan.');
     }
 
-
+    // Menyetujui laporan dari user
     public function approveReport($id)
     {
         $report = Report::findOrFail($id);
@@ -114,6 +121,7 @@ class AdminController extends Controller
         return back()->with('success', 'Laporan berhasil disetujui dan dipublikasikan.');
     }
 
+    // menolak laoran dari user
     public function rejectReport($id)
     {
         $report = Report::findOrFail($id);
@@ -130,6 +138,58 @@ class AdminController extends Controller
         return back()->with('success', 'Laporan berhasil ditolak.');
     }
 
+    /// KELOLA KONFIRMASI
+
+    // Menampilkan seluruh konfirmasi penemuan barang
+    public function confirmations()
+    {
+        $confirmations = Confirmation::with(['user', 'report'])
+            ->latest()
+            ->get();
+
+        return view('admin.confirmations', compact('confirmations'));
+    }
+    public function approveConfirmation($id)
+    {
+        $confirmation = Confirmation::with('report')->findOrFail($id);
+
+        if ($confirmation->status !== 'menunggu') {
+            return back()->with('error', 'Konfirmasi ini sudah diproses.');
+        }
+
+        $confirmation->update([
+            'status' => 'disetujui',
+        ]);
+
+        $confirmation->report->update([
+            'status' => 'selesai',
+        ]);
+
+        $statusTerbaru = $confirmation->report->fresh()->status;
+
+        return back()->with(
+            'success',
+            'Konfirmasi disetujui. Status laporan terbaru: ' . $statusTerbaru
+        );
+    }
+
+    // Menolak konfirmasi penemuan
+    public function rejectConfirmation($id)
+    {
+        $confirmation = Confirmation::findOrFail($id);
+
+        if ($confirmation->status !== 'menunggu') {
+            return back()->with('error', 'Konfirmasi ini sudah diproses.');
+        }
+
+        $confirmation->update([
+            'status' => 'ditolak',
+        ]);
+
+        return back()->with('success', 'Konfirmasi berhasil ditolak.');
+    }
+
+    /// KELOLA KLAIM
     public function claims()
     {
         $claims = Claim::with(['user', 'report'])
@@ -139,6 +199,7 @@ class AdminController extends Controller
         return view('admin.claims', compact('claims'));
     }
 
+    // menyetujui klaim
     public function approveClaim($id)
     {
         $claim = Claim::findOrFail($id);
@@ -151,7 +212,7 @@ class AdminController extends Controller
             'status' => 'disetujui',
         ]);
 
-        // Barang dianggap sudah berhasil diklaim.
+        // Barang dianggap sudah berhasil diklaim = status selesai
         $claim->report->update([
             'status' => 'selesai',
         ]);
@@ -159,6 +220,7 @@ class AdminController extends Controller
         return back()->with('success', 'Klaim berhasil disetujui.');
     }
 
+    // menolak klaim
     public function rejectClaim($id)
     {
         $claim = Claim::findOrFail($id);
@@ -174,6 +236,9 @@ class AdminController extends Controller
         return back()->with('success', 'Klaim berhasil ditolak.');
     }
 
+    // PENCARIAN (SEARCH)
+
+    // Mencari di laporan, klaim dan pengguna
     public function search(Request $request)
     {
         $search = trim($request->input('search', ''));
@@ -238,6 +303,8 @@ class AdminController extends Controller
         ));
     }
 
+    // KELOLA PENGGUNA
+    // menampilkan semua akun (user dan admin)
     public function users()
     {
         $users = User::latest()->get();
@@ -245,6 +312,7 @@ class AdminController extends Controller
         return view('admin.users', compact('users'));
     }
 
+    // menampilkan form edit pengguna
     public function editUser($id)
     {
         // Admin tidak boleh mengedit akun sendiri
@@ -257,6 +325,7 @@ class AdminController extends Controller
         return view('admin.users-edit', compact('user'));
     }
 
+    // menyimpan perubahan data
     public function updateUser(Request $request, $id)
     {
         // Admin tidak boleh mengubah data atau role akun sendiri
@@ -280,6 +349,7 @@ class AdminController extends Controller
             ->with('success', 'Data pengguna berhasil diperbarui.');
     }
 
+    // menghapus pengguna
     public function deleteUser($id)
     {
         $user = User::findOrFail($id);

@@ -68,6 +68,13 @@
                     </li>
 
                     <li class="pc-item">
+                        <a href="{{ route('admin.confirmations') }}" class="pc-link">
+                            <span class="pc-micon"><i class="ti ti-search"></i></span>
+                            <span class="pc-mtext">Kelola Konfirmasi</span>
+                        </a>
+                    </li>
+
+                    <li class="pc-item">
                         <a href="{{ route('admin.users') }}" class="pc-link">
                             <span class="pc-micon"><i class="ti ti-users"></i></span>
                             <span class="pc-mtext">Kelola Pengguna</span>

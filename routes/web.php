@@ -7,6 +7,7 @@ use App\Http\Controllers\ClaimController;
 use App\Http\Controllers\AdminController;
 use App\Http\Controllers\HistoryController;
 use App\Http\Controllers\ProfileController;
+use App\Http\Controllers\ConfirmationController;
 
 // server utama akan diarah ke page login
 Route::get('/', function () {
@@ -93,6 +94,12 @@ Route::middleware(['auth', 'role:user'])->group(function () {
 
     Route::put('/profile', [ProfileController::class, 'update'])
         ->name('profile.update');
+
+    Route::get('/reports/{report_id}/confirmation', [ConfirmationController::class, 'create'])
+        ->name('confirmations.create');
+
+    Route::post('/reports/{report_id}/confirmation', [ConfirmationController::class, 'store'])
+        ->name('confirmations.store');
 });
 
 // ==================================================
@@ -135,6 +142,16 @@ Route::middleware(['auth', 'role:admin'])
         Route::get('/claims', [AdminController::class, 'claims'])
             ->name('claims');
 
+        Route::get('/confirmations', [AdminController::class, 'confirmations'])
+            ->name('confirmations');
+
+        // VERIFIKASI KONFIRMASI
+        Route::patch('/confirmations/{id}/approve', [AdminController::class, 'approveConfirmation'])
+            ->name('confirmations.approve');
+
+        Route::patch('/confirmations/{id}/reject', [AdminController::class, 'rejectConfirmation'])
+            ->name('confirmations.reject');
+
         Route::post('/claims/{id}/approve', [AdminController::class, 'approveClaim'])
             ->name('claims.approve');
 
@@ -152,4 +169,5 @@ Route::middleware(['auth', 'role:admin'])
 
         Route::delete('/users/{id}', [AdminController::class, 'deleteUser'])
             ->name('users.delete');
+
     });

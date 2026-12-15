@@ -18,7 +18,6 @@
     <link href="{{ asset('template-user/assets/vendor/bootstrap-icons/bootstrap-icons.css') }}" rel="stylesheet">
     <link href="{{ asset('template-user/assets/vendor/aos/aos.css') }}" rel="stylesheet">
     <link href="{{ asset('template-user/assets/css/main.css') }}" rel="stylesheet">
-    <link href="{{ asset('template-user/assets/css/style.css') }}" rel="stylesheet">
 </head>
 
 <body class="index-page">

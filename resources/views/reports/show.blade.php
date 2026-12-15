@@ -16,7 +16,6 @@
     <link href="{{ asset('template-user/assets/vendor/bootstrap-icons/bootstrap-icons.css') }}" rel="stylesheet">
     <link href="{{ asset('template-user/assets/vendor/aos/aos.css') }}" rel="stylesheet">
     <link href="{{ asset('template-user/assets/css/main.css') }}" rel="stylesheet">
-    <link href="{{ asset('template-user/assets/css/style.css') }}" rel="stylesheet">
 </head>
 
 <body class="index-page">
@@ -104,6 +103,7 @@
                                 {{ $report->user->name }}
                             </p>
 
+
                             @if ($report->type === 'found')
                                 <hr>
 
@@ -122,7 +122,26 @@
                                         Login untuk Mengajukan Klaim
                                     </a>
                                 @endauth
+                            @elseif ($report->type === 'lost')
+                                <hr>
+
+                                @auth
+                                    @if (auth()->id() !== $report->user_id)
+                                        <a href="{{ route('confirmations.create', $report->id) }}" class="btn btn-success">
+                                            Saya Menemukan Barang Ini
+                                        </a>
+                                    @else
+                                        <p class="text-muted mb-0">
+                                            Ini adalah laporan barang hilang yang kamu buat.
+                                        </p>
+                                    @endif
+                                @else
+                                    <a href="{{ route('login') }}" class="btn btn-success">
+                                        Login untuk Mengonfirmasi Penemuan
+                                    </a>
+                                @endauth
                             @endif
+
 
                         </div>
                     </div>

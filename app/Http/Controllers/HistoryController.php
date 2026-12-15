@@ -4,6 +4,7 @@ namespace App\Http\Controllers;
 
 use App\Models\Report;
 use App\Models\Claim;
+use App\Models\Confirmation;
 
 class HistoryController extends Controller
 {
@@ -27,9 +28,19 @@ class HistoryController extends Controller
                 return $claim;
             });
 
+        // Mengambil seluruh konfirmasi penemuan milik pengguna
+        $confirmations = Confirmation::with('report.category')
+            ->where('user_id', auth()->id())
+            ->get()
+            ->map(function ($confirmation) {
+                $confirmation->activity_type = 'konfirmasi';
+                return $confirmation;
+            });
+
         // Menggabungkan dan mengurutkan aktivitas terbaru
         $activities = $reports
             ->merge($claims)
+            ->merge($confirmations)
             ->sortByDesc('created_at')
             ->values();
 

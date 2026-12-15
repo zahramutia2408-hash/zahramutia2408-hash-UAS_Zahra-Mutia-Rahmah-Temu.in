@@ -97,8 +97,6 @@
 
                                 </div>
 
-                                <hr>
-
                                 <div class="mb-3">
                                     <div class="profile-label fw-bold">Nama Lengkap</div>
                                     <div class="profile-value">{{ $user->name }}</div>

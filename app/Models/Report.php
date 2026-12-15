@@ -47,4 +47,10 @@ class Report extends Model
     {
         return $this->hasMany(Claim::class);
     }
+
+    // Satu laporan dapat memiliki banyak konfirmasi penemuan
+    public function confirmations()
+    {
+        return $this->hasMany(Confirmation::class);
+    }
 }

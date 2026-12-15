@@ -38,7 +38,7 @@
         <section class="section">
             <div class="container section-title" data-aos="fade-up">
                 <h2>Riwayat Aktivitas</h2>
-                <p>Pantau seluruh aktivitas laporan dan pengajuan klaim barangmu.</p>
+                <p>Pantau aktivitas laporan, pengajuan klaim, dan konfirmasi penemuan barangmu.</p>
             </div>
         </section>
 
@@ -51,27 +51,28 @@
 
                             <div class="row align-items-center g-3">
 
+
                                 <div class="col-auto">
-                                    @if ($activity->activity_type === 'klaim')
-                                        @if ($activity->report && $activity->report->image_path)
-                                            <img src="{{ asset('storage/' . $activity->report->image_path) }}"
-                                                alt="Foto barang" class="activity-image">
-                                        @else
-                                            <div
-                                                class="activity-image d-flex align-items-center justify-content-center text-muted">
-                                                <small>Tanpa foto</small>
-                                            </div>
-                                        @endif
+                                    @php
+                                        $image = null;
+
+                                        if ($activity->activity_type === 'klaim') {
+                                            $image = $activity->report->image_path ?? null;
+                                        } elseif ($activity->activity_type === 'konfirmasi') {
+                                            $image = $activity->proof_image;
+                                        } else {
+                                            $image = $activity->image_path;
+                                        }
+                                    @endphp
+
+                                    @if ($image)
+                                        <img src="{{ asset('storage/' . $image) }}" alt="Foto barang"
+                                            class="activity-image">
                                     @else
-                                        @if ($activity->image_path)
-                                            <img src="{{ asset('storage/' . $activity->image_path) }}" alt="Foto barang"
-                                                class="activity-image">
-                                        @else
-                                            <div
-                                                class="activity-image d-flex align-items-center justify-content-center text-muted">
-                                                <small>Tanpa foto</small>
-                                            </div>
-                                        @endif
+                                        <div
+                                            class="activity-image d-flex align-items-center justify-content-center text-muted">
+                                            <small>Tanpa foto</small>
+                                        </div>
                                     @endif
                                 </div>
 
@@ -96,7 +97,7 @@
                                     </div>
 
                                     <h5 class="fw-bold mb-2">
-                                        @if ($activity->activity_type === 'klaim')
+                                        @if ($activity->activity_type === 'klaim' || $activity->activity_type === 'konfirmasi')
                                             {{ $activity->report->title ?? 'Barang tidak tersedia' }}
                                         @else
                                             {{ $activity->title ?? 'Barang tidak tersedia' }}
@@ -105,11 +106,18 @@
 
                                     <p class="mb-1">
                                         @if ($activity->activity_type === 'klaim')
-                                            <i class="bi bi-clipboard-check me-2"></i>
+                                            <i class="bi bi-clipboard-check me-6"></i>
                                             Pengajuan Klaim
+                                        @elseif ($activity->activity_type === 'konfirmasi')
+                                            <i class="bi bi-search me-2"></i>
+                                            Konfirmasi Penemuan
                                         @elseif ($activity->activity_type === 'laporan')
-                                            <i class="bi bi-file-earmark-text me-2"></i>
-                                            Laporan Barang
+                                            <i class="bi bi-file-earmark-text me-6"></i>
+                                            @if ($activity->type === 'lost')
+                                                <span>Laporan Barang Hilang</span>
+                                            @elseif ($activity->type === 'found')
+                                                <span>Laporan Barang Ditemukan</span>
+                                            @endif
                                         @endif
                                     </p>
 

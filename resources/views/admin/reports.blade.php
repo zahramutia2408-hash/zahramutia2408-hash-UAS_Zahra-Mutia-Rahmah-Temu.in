@@ -90,7 +90,7 @@
 
                                         <td>{{ $report->category->name }}</td>
 
-                                        <td>{{ $report->incident_date->format('d-m-Y') }}</td>
+                                        <td>{{ $report->created_at->format('d-m-Y') }}</td>
                                         {{-- Status laporan --}}
                                         <td>
                                             @if ($report->status === 'menunggu')

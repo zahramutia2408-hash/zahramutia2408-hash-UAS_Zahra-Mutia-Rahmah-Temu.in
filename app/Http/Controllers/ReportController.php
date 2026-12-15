@@ -57,27 +57,6 @@ class ReportController extends Controller
         return redirect()->route('reports.create')
             ->with('success', 'Laporan berhasil dikirim!');
     }
-    public function lost()
-    {
-        $reports = Report::with(['user', 'category'])
-            ->where('type', 'lost')
-            ->where('status', 'dipublikasikan')
-            ->latest()
-            ->get();
-
-        return view('reports.index', compact('reports'));
-    }
-
-    public function found()
-    {
-        $reports = Report::with(['user', 'category'])
-            ->where('type', 'found')
-            ->where('status', 'dipublikasikan')
-            ->latest()
-            ->get();
-
-        return view('reports.index', compact('reports'));
-    }
 
     public function index(Request $request)
     {
