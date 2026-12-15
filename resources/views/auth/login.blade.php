@@ -19,7 +19,10 @@
                     <div class="card-body p-4">
 
                         <div class="text-center mb-4">
+                            <img src="{{ asset('images/logo-temu.jpeg') }}" alt="Logo Temu.in"
+                                style="width: 100px; height: auto; margin-bottom: 8px;">
                             <h2 class="fw-bold text-primary">Temu.in</h2>
+
                             <p class="text-muted">
                                 Selamat datang kembali! Silakan login.
                             </p>
@@ -57,14 +60,11 @@
                             Belum punya akun?
                             <a href="{{ url('/register') }}">Daftar sekarang</a>
                         </p>
-
                     </div>
                 </div>
-
             </div>
         </div>
     </div>
-
 </body>
 
 </html>

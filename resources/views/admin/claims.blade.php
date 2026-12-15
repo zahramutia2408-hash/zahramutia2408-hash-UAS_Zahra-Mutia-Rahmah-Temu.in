@@ -55,10 +55,11 @@
                             <thead class="table-dark">
                                 <tr>
                                     <th>No</th>
-                                    <th>Barang</th>
-                                    <th>Pengaju Klaim</th>
-                                    <th>Bukti Kepemilikan</th>
+                                    <th>Nama Barang</th>
+                                    <th>Nama Pengaju</th>
+                                    <th>Deskripsi Kepemilikan</th>
                                     <th>Foto Bukti</th>
+                                    <th>Tanggal Pengajuan</th>
                                     <th>Status</th>
                                     <th>Aksi</th>
                                 </tr>
@@ -77,9 +78,7 @@
 
                                         {{-- Data pengaju --}}
                                         <td>
-                                            <strong>{{ $claim->user->name }}</strong>
-                                            <br>
-                                            <small>{{ $claim->user->email }}</small>
+                                            {{ $claim->user->name }}
                                         </td>
 
                                         {{-- Deskripsi bukti --}}
@@ -99,10 +98,12 @@
                                             @endif
                                         </td>
 
+                                        <td>{{ $claim->created_at->format('d-m-Y') }}</td>
+
                                         {{-- Status klaim --}}
                                         <td>
                                             @if ($claim->status === 'menunggu')
-                                                <span class="badge bg-warning text-dark">
+                                                <span class="badge bg-warning text-white">
                                                     Menunggu
                                                 </span>
                                             @elseif ($claim->status === 'disetujui')
@@ -131,7 +132,7 @@
                                                         onsubmit="return confirm('Yakin ingin menyetujui klaim ini?')">
                                                         @csrf
 
-                                                        <button type="submit" class="btn btn-success btn-sm w-100">
+                                                        <button type="submit" class="btn btn-admin-approve btn-sm w-100">
                                                             Setujui
                                                         </button>
                                                     </form>
@@ -142,7 +143,7 @@
                                                         onsubmit="return confirm('Yakin ingin menolak klaim ini?')">
                                                         @csrf
 
-                                                        <button type="submit" class="btn btn-danger btn-sm w-100">
+                                                        <button type="submit" class="btn btn-admin-reject btn-sm w-100">
                                                             Tolak
                                                         </button>
                                                     </form>
@@ -150,7 +151,7 @@
                                                 </div>
                                             @else
                                                 <span class="text-muted">
-                                                    Sudah diproses
+                                                    Selesai
                                                 </span>
                                             @endif
                                         </td>
@@ -159,7 +160,7 @@
 
                                 @empty
                                     <tr>
-                                        <td colspan="7" class="text-center text-muted">
+                                        <td colspan="8" class="text-center text-muted">
                                             Belum ada pengajuan klaim.
                                         </td>
                                     </tr>

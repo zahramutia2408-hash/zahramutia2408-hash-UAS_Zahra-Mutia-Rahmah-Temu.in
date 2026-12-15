@@ -19,6 +19,8 @@
                     <div class="card-body p-4">
 
                         <div class="text-center mb-4">
+                            <img src="{{ asset('images/logo-temu.jpeg') }}" alt="Logo Temu.in"
+                                style="width: 100px; height: auto; margin-bottom: 8px;">
                             <h2 class="fw-bold text-primary">Temu.in</h2>
                             <p class="text-muted">Buat akun untuk mulai menggunakan Temu.in</p>
                         </div>
@@ -46,6 +48,19 @@
                                 <label class="form-label">NIM</label>
                                 <input type="text" name="nim" class="form-control" value="{{ old('nim') }}"
                                     placeholder="Masukkan NIM">
+                            </div>
+
+                            <div class="mb-3">
+                                <label class="form-label">Jenis Kelamin</label>
+                                <select name="gender" class="form-select" required>
+                                    <option value="">Pilih jenis kelamin</option>
+                                    <option value="Laki-laki" {{ old('gender') == 'Laki-laki' ? 'selected' : '' }}>
+                                        Laki-laki
+                                    </option>
+                                    <option value="Perempuan" {{ old('gender') == 'Perempuan' ? 'selected' : '' }}>
+                                        Perempuan
+                                    </option>
+                                </select>
                             </div>
 
                             <div class="mb-3">
@@ -81,14 +96,11 @@
                             Sudah punya akun?
                             <a href="{{ url('/login') }}">Login di sini</a>
                         </p>
-
                     </div>
                 </div>
-
             </div>
         </div>
     </div>
-
 </body>
 
 </html>

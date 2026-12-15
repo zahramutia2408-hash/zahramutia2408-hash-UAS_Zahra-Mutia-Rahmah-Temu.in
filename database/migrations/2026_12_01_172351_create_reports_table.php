@@ -26,7 +26,6 @@ return new class extends Migration {
 
             $table->string('title');
             $table->text('description');
-            $table->text('private_details')->nullable();
 
             $table->string('location');
             $table->date('incident_date');
@@ -36,12 +35,9 @@ return new class extends Migration {
             $table->enum('status', [
                 'menunggu',
                 'dipublikasikan',
-                'dalam_klaim',
                 'selesai',
-                'ditolak'
+                'ditolak',
             ])->default('menunggu');
-
-            $table->text('admin_note')->nullable();
 
             $table->dateTime('received_at')->nullable();
             $table->string('storage_location')->nullable();
@@ -50,7 +46,6 @@ return new class extends Migration {
             $table->softDeletes();
 
             $table->index(['type', 'status']);
-            $table->index('title');
         });
 
     }

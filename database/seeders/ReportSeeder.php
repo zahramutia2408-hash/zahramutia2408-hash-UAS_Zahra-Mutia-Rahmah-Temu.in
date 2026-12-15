@@ -2,10 +2,10 @@
 
 namespace Database\Seeders;
 
-use Illuminate\Database\Seeder;
 use App\Models\Report;
 use App\Models\User;
 use App\Models\Category;
+use Illuminate\Database\Seeder;
 
 class ReportSeeder extends Seeder
 {
@@ -37,7 +37,6 @@ class ReportSeeder extends Seeder
                 'type' => 'found',
                 'title' => 'Dompet Cokelat Ditemukan',
                 'description' => 'Ditemukan dompet berwarna cokelat di sekitar area perpustakaan.',
-                'private_details' => 'Di dalam dompet terdapat kartu anggota dan beberapa kartu lainnya.',
                 'location' => 'Perpustakaan Kampus',
                 'incident_date' => '2026-11-28',
             ],
@@ -47,7 +46,6 @@ class ReportSeeder extends Seeder
                 'type' => 'found',
                 'title' => 'Flashdisk Hitam Ditemukan',
                 'description' => 'Sebuah flashdisk hitam ditemukan di ruang kelas.',
-                'private_details' => 'Terdapat gantungan kecil berwarna merah.',
                 'location' => 'Gedung Perkuliahan A',
                 'incident_date' => '2026-11-29',
             ],
@@ -57,7 +55,6 @@ class ReportSeeder extends Seeder
                 'type' => 'lost',
                 'title' => 'Kartu Identitas Hilang',
                 'description' => 'Kartu identitas hilang di sekitar lingkungan kampus.',
-                'private_details' => 'Terdapat foto pemilik dan tanda tangan.',
                 'location' => 'Area Parkir Kampus',
                 'incident_date' => '2026-11-27',
             ],
@@ -67,7 +64,6 @@ class ReportSeeder extends Seeder
                 'type' => 'lost',
                 'title' => 'Kunci Motor Hilang',
                 'description' => 'Kunci motor dengan gantungan sederhana hilang.',
-                'private_details' => 'Gantungan kunci berbentuk lingkaran berwarna biru.',
                 'location' => 'Kantin Kampus',
                 'incident_date' => '2026-11-30',
             ],
@@ -77,7 +73,6 @@ class ReportSeeder extends Seeder
                 'type' => 'found',
                 'title' => 'Jam Tangan Ditemukan',
                 'description' => 'Ditemukan jam tangan di sekitar lapangan kampus.',
-                'private_details' => 'Tali jam berwarna hitam dengan goresan kecil di bagian samping.',
                 'location' => 'Lapangan Kampus',
                 'incident_date' => '2026-11-30',
             ],

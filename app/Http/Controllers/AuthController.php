@@ -9,9 +9,13 @@ use Illuminate\Support\Facades\Hash;
 
 class AuthController extends Controller
 {
-    // Proses registrasi
+    /// REGISTRASI
+
+    // Memproses form pendaftaran akun baru
     public function register(Request $request)
     {
+        // Validasi dijalankan di server. Kalau gagal, Laravel otomatis
+        // kembali ke form membawa pesan error dan input lama
         $request->validate([
             'name' => 'required|string|max:255',
             'email' => 'required|email|unique:users,email',
@@ -21,6 +25,8 @@ class AuthController extends Controller
             'password' => 'required|string|min:8|confirmed',
         ]);
 
+        // tidak ada yang bisa mendaftar sebagai admin lewat halaman register.
+        // Akun admin hanya dibuat lewat seeder, atau diangkat oleh admin di Kelola Pengguna.
         $user = User::create([
             'name' => $request->name,
             'email' => $request->email,
@@ -34,10 +40,12 @@ class AuthController extends Controller
         Auth::login($user);
         $request->session()->regenerate();
 
-        return redirect('/dashboard');
+        return redirect('dashboard');
     }
 
-    // Proses login
+    /// LOGIN
+
+    // Memproses form login dan mengarahkan sesuai role
     public function login(Request $request)
     {
         $credentials = $request->validate([
@@ -48,11 +56,22 @@ class AuthController extends Controller
         if (Auth::attempt($credentials)) {
             $request->session()->regenerate();
 
-            if (auth()->user()->role === 'admin') {
+            // Arahkan ke halaman sesuai role (inilah pembeda POV admin dan user)
+            $role = Auth::user()->role;
+
+            if ($role === 'admin') {
                 return redirect()->route('admin.dashboard');
             }
 
-            return redirect()->route('dashboard');
+            if ($role === 'user') {
+                return redirect()->route('dashboard');
+            }
+
+            Auth::logout();
+
+            return redirect()->route('login')->withErrors([
+                'email' => 'Role akun tidak dikenali.',
+            ]);
         }
 
         return back()->withErrors([
@@ -60,7 +79,9 @@ class AuthController extends Controller
         ])->onlyInput('email');
     }
 
-    // Proses logout
+    /// LOGOUT
+
+    // Mengakhiri sesi login
     public function logout(Request $request)
     {
         Auth::logout();

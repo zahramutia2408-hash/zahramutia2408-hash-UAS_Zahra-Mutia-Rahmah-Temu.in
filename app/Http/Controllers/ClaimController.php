@@ -8,18 +8,21 @@ use Illuminate\Http\Request;
 
 class ClaimController extends Controller
 {
-    // Menampilkan form pengajuan klaim
+    /// PENGAJUAN KLAIM
+
+    // Menampilkan form pengajuan klaim untuk satu barang temuan
     public function create($report_id)
     {
         $report = Report::where('type', 'found')
             ->where('status', 'dipublikasikan')
             ->findOrFail($report_id);
 
+        // Pengaman: pelapor tidak boleh mengklaim barang yang ia laporkan sendiri
         if ($report->user_id === auth()->id()) {
             abort(403, 'Kamu tidak dapat mengklaim barang milik sendiri.');
         }
 
-        return view('claims.create', compact('report'));
+        return view('user.claims-create', compact('report'));
     }
 
     // Menyimpan pengajuan klaim
@@ -38,13 +41,10 @@ class ClaimController extends Controller
             'proof_image' => 'required|image|mimes:jpg,jpeg,png|max:2048',
         ]);
 
-        $proofImage = null;
+        // File bukti disimpan ke storage/app/public/claims.
+        $proofImage = $request->file('proof_image')->store('claims', 'public');
 
-        if ($request->hasFile('proof_image')) {
-            $proofImage = $request->file('proof_image')
-                ->store('claims', 'public');
-        }
-
+        // Satu barang boleh diklaim beberapa orang; admin yang memutuskan
         Claim::create([
             'report_id' => $report->id,
             'user_id' => auth()->id(),

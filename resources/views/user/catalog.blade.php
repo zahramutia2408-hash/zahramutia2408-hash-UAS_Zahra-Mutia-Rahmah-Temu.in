@@ -112,7 +112,7 @@
             </h1>
 
             <p class="text-muted mb-0">
-                Temukan barang hilang atau barang yang telah ditemukan.
+                Informasi daftar barang hilang atau barang yang telah ditemukan.
             </p>
         </div>
 
@@ -137,7 +137,6 @@
                 </div>
             </div>
         </form>
-
 
         <div class="row g-3 g-md-4" data-aos="fade-up">
 
@@ -209,14 +208,13 @@
                             <br>
                             Silakan coba kata kunci lainnya.
                         @else
-                            Belum ada barang yang dipublikasikan.
+                            Belum ada laporan barang.
                         @endif
                     </div>
                 </div>
             @endforelse
 
     </main>
-
 
     @include('layouts.user-footer')
 

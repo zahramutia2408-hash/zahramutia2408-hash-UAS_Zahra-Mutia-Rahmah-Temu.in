@@ -9,6 +9,8 @@ use Illuminate\Http\Request;
 class ReportController extends Controller
 {
 
+    // BUAT LAPORAN
+
     // Menampilkan formulir laporan
     public function create()
     {
@@ -18,38 +20,33 @@ class ReportController extends Controller
 
         $categories->push(Category::where('name', 'Lainnya')->first());
 
-        return view('reports.create', compact('categories'));
+        return view('user.reports.create', compact('categories'));
     }
 
-
-    // Menyimpan laporan ke database
+    // Menyimpan laporan baru dari user 
     public function store(Request $request)
     {
+        // validasi dijalankan server (gagal= kembali ke form)
         $validated = $request->validate([
             'type' => 'required|in:lost,found',
             'category_id' => 'required|exists:categories,id',
             'title' => 'required|string|max:255',
             'description' => 'required|string',
-            'private_details' => 'required|string',
             'location' => 'required|string|max:255',
             'incident_date' => 'required|date',
             'image' => 'required|image|mimes:jpg,jpeg,png|max:2048',
         ]);
 
-        $imagePath = null;
+        // Simpan file ke storage/app/public/reports, lalu ambil path-nya
+        $imagePath = $request->file('image')->store('reports', 'public');
 
-        if ($request->hasFile('image')) {
-            $imagePath = $request->file('image')
-                ->store('reports', 'public');
-        }
-
+        // status ditentukan di server bukan dari form
         Report::create([
             'user_id' => auth()->id(),
             'category_id' => $validated['category_id'],
             'type' => $validated['type'],
             'title' => $validated['title'],
             'description' => $validated['description'],
-            'private_details' => $validated['private_details'] ?? null,
             'location' => $validated['location'],
             'incident_date' => $validated['incident_date'],
             'image_path' => $imagePath,
@@ -59,28 +56,10 @@ class ReportController extends Controller
         return redirect()->route('reports.create')
             ->with('success', 'Laporan berhasil dikirim!');
     }
-    public function lost()
-    {
-        $reports = Report::with(['user', 'category'])
-            ->where('type', 'lost')
-            ->where('status', 'dipublikasikan')
-            ->latest()
-            ->get();
 
-        return view('reports.index', compact('reports'));
-    }
+    // KATALOG & RIWAYAT LAPORAN
 
-    public function found()
-    {
-        $reports = Report::with(['user', 'category'])
-            ->where('type', 'found')
-            ->where('status', 'dipublikasikan')
-            ->latest()
-            ->get();
-
-        return view('reports.index', compact('reports'));
-    }
-
+    // Menampilkan katalog laporan yang sudah dipublikasikan, bisa dicari
     public function index(Request $request)
     {
         $search = $request->input('search');
@@ -100,9 +79,10 @@ class ReportController extends Controller
             ->latest()
             ->get();
 
-        return view('catalog.index', compact('reports', 'search'));
+        return view('user.catalog', compact('reports', 'search'));
     }
 
+    // Menampilkan semua laporan milik user yang sedang login (terbaru di atas)
     public function myReports()
     {
         $reports = Report::with('category')
@@ -110,17 +90,17 @@ class ReportController extends Controller
             ->latest()
             ->get();
 
-        return view('reports.my-reports', compact('reports'));
+        return view('user.reports.my-reports', compact('reports'));
     }
 
-
+    // Menampilkan detail laporan (hanya yang sudah dipublikasikan)
     public function show($id)
     {
         $report = Report::with(['user', 'category'])
             ->where('status', 'dipublikasikan')
             ->findOrFail($id);
 
-        return view('reports.show', compact('report'));
+        return view('user.reports.show', compact('report'));
     }
 
 

@@ -30,6 +30,15 @@
     <div class="row">
         <div class="col-sm-12">
 
+            <div class="d-flex justify-content-between align-items-center mb-3">
+                <h5 class="mb-0">Daftar Laporan Barang</h5>
+
+                <a href="{{ route('admin.reports.create') }}" class="btn btn-primary">
+                    <i class="ti ti-plus me-1"></i>
+                    Tambah Data
+                </a>
+            </div>
+
             @if (session('success'))
                 <div class="alert alert-success alert-dismissible fade show" role="alert">
                     {{ session('success') }}
@@ -48,15 +57,15 @@
                 <div class="card-body">
 
                     <div class="table-responsive">
-                        <table class="table table-hover align-middle">
+                        <table class="table table-bordered table-hover align-middle">
                             <thead class="table-dark">
                                 <tr>
                                     <th>No.</th>
-                                    <th>Judul Barang</th>
-                                    <th>Jenis</th>
-                                    <th>Pelapor</th>
+                                    <th>Nama Barang</th>
+                                    <th>Jenis Laporan</th>
+                                    <th>Nama Pelapor</th>
                                     <th>Kategori</th>
-                                    <th>Tanggal</th>
+                                    <th>Tanggal Laporan</th>
                                     <th>Status</th>
                                     <th>Aksi</th>
                                 </tr>
@@ -71,9 +80,9 @@
 
                                         <td>
                                             @if ($report->type === 'lost')
-                                                <span class="badge bg-danger">Barang Hilang</span>
+                                                <span>Barang Hilang</span>
                                             @else
-                                                <span class="badge bg-success">Barang Ditemukan</span>
+                                                <span>Barang Ditemukan</span>
                                             @endif
                                         </td>
 
@@ -81,47 +90,60 @@
 
                                         <td>{{ $report->category->name }}</td>
 
-                                        <td>{{ $report->incident_date->format('d-m-Y') }}</td>
-
+                                        <td>{{ $report->created_at->format('d-m-Y') }}</td>
+                                        {{-- Status laporan --}}
                                         <td>
                                             @if ($report->status === 'menunggu')
-                                                <span class="badge bg-warning text-dark">Menunggu</span>
+                                                <span class="badge bg-warning text-white">
+                                                    Menunggu
+                                                </span>
                                             @elseif ($report->status === 'dipublikasikan')
-                                                <span class="badge bg-success">Dipublikasikan</span>
+                                                <span class="badge bg-success">
+                                                    Disetujui
+                                                </span>
                                             @elseif ($report->status === 'ditolak')
-                                                <span class="badge bg-danger">Ditolak</span>
-                                            @elseif ($report->status === 'dalam_klaim')
-                                                <span class="badge bg-info text-dark">Dalam Klaim</span>
-                                            @elseif ($report->status === 'selesai')
-                                                <span class="badge bg-secondary">Selesai</span>
+                                                <span class="badge bg-danger">
+                                                    Ditolak
+                                                </span>
+                                            @else
+                                                <span class="badge bg-secondary">
+                                                    {{ ucfirst(str_replace('_', ' ', $report->status)) }}
+                                                </span>
                                             @endif
                                         </td>
 
+                                        {{-- Aksi admin --}}
                                         <td>
                                             @if ($report->status === 'menunggu')
                                                 <div class="d-flex flex-column gap-2">
 
+                                                    {{-- Tombol Setujui --}}
                                                     <form action="{{ route('admin.reports.approve', $report->id) }}"
-                                                        method="POST">
+                                                        method="POST"
+                                                        onsubmit="return confirm('Yakin ingin menyetujui laporan ini?')">
                                                         @csrf
-                                                        <button type="submit" class="btn btn-success btn-sm w-100"
-                                                            onclick="return confirm('Setujui laporan ini?')">
+
+                                                        <button type="submit" class="btn btn-admin-approve btn-sm w-100">
                                                             Setujui
                                                         </button>
                                                     </form>
 
+                                                    {{-- Tombol Tolak --}}
                                                     <form action="{{ route('admin.reports.reject', $report->id) }}"
                                                         method="POST"
                                                         onsubmit="return confirm('Yakin ingin menolak laporan ini?')">
                                                         @csrf
-                                                        <button type="submit" class="btn btn-danger btn-sm w-100">
+
+                                                        <button type="submit" class="btn btn-admin-reject btn-sm w-100">
                                                             Tolak
                                                         </button>
                                                     </form>
 
                                                 </div>
                                             @else
-                                                <span class="text-muted small">Sudah diproses</span>
+                                                <span class="text-muted">
+                                                    Selesai
+                                                </span>
                                             @endif
                                         </td>
                                     </tr>

@@ -32,78 +32,66 @@
     <div class="row">
         <!-- [ sample-page ] start -->
         <div class="col-md-6 col-xl-3">
-            <div class="card">
+            <div class="card dashboard-stat-card h-100">
                 <div class="card-body">
-                    <h6 class="mb-2 f-w-400 text-muted">Total Pengguna</h6>
-                    <h4 class="mb-3">
+                    <h3 class="mb-4 f-w-800 text-muted">Total Pengguna</h3>
+                    <h4 class="mb-4">
                         {{ number_format($totalUsers, 0, ',', '.') }}
                         <span class="badge bg-light-primary border border-primary">
                             <i class="ti ti-users"></i> User
                         </span>
                     </h4>
-                    <p class="mb-0 text-muted text-sm">
+                    <p class="mb-0 text-muted fs-6">
                         Jumlah seluruh pengguna terdaftar di Temu.in
                     </p>
                 </div>
             </div>
         </div>
         <div class="col-md-6 col-xl-3">
-            <div class="card">
+            <div class="card dashboard-stat-card h-100">
                 <div class="card-body">
-                    <h6 class="mb-2 f-w-400 text-muted">Total Laporan</h6>
-                    <h4 class="mb-3">
+                    <h3 class="mb-4 f-w-800 text-muted">Total Laporan</h3>
+                    <h4 class="mb-4">
                         {{ number_format($totalReports, 0, ',', '.') }}
                         <span class="badge bg-light-success border border-success">
                             <i class="ti ti-file-text"></i> Laporan
                         </span>
                     </h4>
-                    <p class="mb-0 text-muted text-sm">
+                    <p class="mb-0 text-muted fs-6">
                         Jumlah seluruh laporan yang masuk ke Temu.in
                     </p>
                 </div>
             </div>
         </div>
         <div class="col-md-6 col-xl-3">
-            <div class="card">
+            <div class="card dashboard-stat-card h-100">
                 <div class="card-body">
-                    <h6 class="mb-2 f-w-400 text-muted">Laporan Menunggu Verifikasi</h6>
-                    <h4 class="mb-3">
-                        {{ number_format($pendingReports, 0, ',', '.') }}
-                        <span class="badge bg-light-warning border border-warning">
-                            <i class="ti ti-clock"></i> Menunggu
+                    <h3 class="mb-4 f-w-800 text-muted">Total Konfirmasi</h3>
+                    <h4 class="mb-4">
+                        {{ number_format($totalConfirmations, 0, ',', '.') }}
+                        <span class="badge bg-light-primary border border-primary">
+                            <i class="ti ti-search"></i> Konfirmasi
                         </span>
                     </h4>
-                    <p class="mb-0 text-muted text-sm">
-                        Jumlah laporan yang belum diverifikasi admin
+                    <p class="mb-0 text-muted fs-6">
+                        Jumlah seluruh konfirmasi penemuan barang
                     </p>
                 </div>
             </div>
         </div>
         <div class="col-md-6 col-xl-3">
-            <div class="card">
+            <div class="card dashboard-stat-card h-100">
                 <div class="card-body">
-                    <h6 class="mb-2 f-w-400 text-muted">Total Klaim</h6>
-                    <h4 class="mb-3">
+                    <h3 class="mb-4 f-w-800 text-muted">Total Klaim</h3>
+                    <h4 class="mb-4">
                         {{ number_format($totalClaims, 0, ',', '.') }}
                         <span class="badge bg-light-danger border border-danger">
                             <i class="ti ti-hand-grab"></i> Klaim
                         </span>
                     </h4>
-                    <p class="mb-0 text-muted text-sm">
+                    <p class="mb-0 text-muted fs-6">
                         Jumlah seluruh klaim barang di Temu.in
                     </p>
-                </div>
-            </div>
-        </div>
-
-        <!-- Grafik Jumlah Laporan per Bulan -->
-        <div class="col-md-12">
-            <div class="card">
-                <div class="card-header">
-                    <h5 class="mb-0">Jumlah Laporan per Bulan</h5>
-                </div>
-                <div class="card-body">
-                    <div id="report-monthly-chart"></div>
                 </div>
             </div>
         </div>

@@ -4,7 +4,6 @@
         <p class="mb-2">
             © {{ date('Y') }} <strong>Temu.in</strong>.
         </p>
-
         <div>
             Platform Informasi Barang Hilang dan Temuan
         </div>

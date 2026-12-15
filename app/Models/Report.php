@@ -16,12 +16,10 @@ class Report extends Model
         'type',
         'title',
         'description',
-        'private_details',
         'location',
         'incident_date',
         'image_path',
         'status',
-        'admin_note',
         'received_at',
         'storage_location',
     ];
@@ -34,18 +32,29 @@ class Report extends Model
         ];
     }
 
+    /// RELASI
+
+    // Laporan dibuat oleh satu user
     public function user()
     {
         return $this->belongsTo(User::class);
     }
 
+    // Laporan masuk ke satu kategori
     public function category()
     {
         return $this->belongsTo(Category::class);
     }
 
+    // Satu laporan dapat memiliki banyak klaim
     public function claims()
     {
         return $this->hasMany(Claim::class);
+    }
+
+    // Satu laporan dapat memiliki banyak konfirmasi penemuan
+    public function confirmations()
+    {
+        return $this->hasMany(Confirmation::class);
     }
 }

@@ -15,7 +15,6 @@ class Claim extends Model
         'proof_description',
         'proof_image',
         'status',
-        'admin_note',
         'pickup_at',
     ];
 
@@ -26,11 +25,15 @@ class Claim extends Model
         ];
     }
 
+    /// RELASI
+
+    // Klaim diajukan oleh satu user
     public function user()
     {
         return $this->belongsTo(User::class);
     }
 
+    // Klaim ditujukan ke satu laporan
     public function report()
     {
         return $this->belongsTo(Report::class);
