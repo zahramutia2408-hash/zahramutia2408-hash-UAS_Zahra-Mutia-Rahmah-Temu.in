@@ -26,7 +26,7 @@
 
         <div class="container py-5">
 
-            <a href="{{ route('reports.show', $report->id) }}" class="btn btn-outline-secondary mb-3">
+            <a href="{{ route('reports.show', $report->id) }}" class="btn btn-primary btn-sm detail-button mb-3">
                 <i class="bi bi-arrow-left"></i> Kembali ke Detail Barang
             </a>
 
@@ -82,7 +82,7 @@
                         </div>
 
                         <div class="d-flex gap-2">
-                            <button type="submit" class="btn btn-success">
+                            <button type="submit" class="btn btn-primary btn-sm detail-button">
                                 Kirim Konfirmasi
                             </button>
 

@@ -98,7 +98,7 @@
 
                                         <td>
                                             @if ($confirmation->status === 'menunggu')
-                                                <span class="badge bg-warning text-dark">
+                                                <span class="badge bg-warning">
                                                     Menunggu
                                                 </span>
                                             @elseif ($confirmation->status === 'disetujui')

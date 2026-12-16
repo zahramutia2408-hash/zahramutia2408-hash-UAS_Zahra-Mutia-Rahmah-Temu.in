@@ -25,7 +25,7 @@
         <div class="col-12">
             <div class="card">
                 <div class="card-header">
-                    <h5>Formulir Laporan Baru</h5>
+                    <h5 class="fw-bold">Formulir Laporan Baru</h5>
                     <p class="mb-0 text-muted">
                         Laporan yang dibuat admin akan langsung dipublikasikan.
                     </p>
@@ -48,7 +48,7 @@
 
                         <div class="row">
                             <div class="col-md-6 mb-3">
-                                <label class="form-label">Jenis Laporan</label>
+                                <label class="form-label fw-bold">Jenis Laporan</label>
                                 <select name="type" class="form-select" required>
                                     <option value="">Pilih jenis laporan</option>
                                     <option value="lost" {{ old('type') == 'lost' ? 'selected' : '' }}>
@@ -61,7 +61,7 @@
                             </div>
 
                             <div class="col-md-6 mb-3">
-                                <label class="form-label">Kategori</label>
+                                <label class="form-label fw-bold">Kategori</label>
                                 <select name="category_id" class="form-select" required>
                                     <option value="">Pilih kategori</option>
                                     @foreach ($categories as $category)
@@ -76,30 +76,30 @@
                             </div>
 
                             <div class="col-12 mb-3">
-                                <label class="form-label">Judul Laporan</label>
+                                <label class="form-label fw-bold">Judul Laporan</label>
                                 <input type="text" name="title" class="form-control" value="{{ old('title') }}"
                                     required>
                             </div>
 
                             <div class="col-12 mb-3">
-                                <label class="form-label">Deskripsi Laporan</label>
+                                <label class="form-label fw-bold">Deskripsi Laporan</label>
                                 <textarea name="description" class="form-control" rows="4" required>{{ old('description') }}</textarea>
                             </div>
 
                             <div class="col-md-6 mb-3">
-                                <label class="form-label">Lokasi Kejadian</label>
+                                <label class="form-label fw-bold">Lokasi Kejadian</label>
                                 <input type="text" name="location" class="form-control" value="{{ old('location') }}"
                                     required>
                             </div>
 
                             <div class="col-md-6 mb-3">
-                                <label class="form-label">Tanggal Kejadian</label>
+                                <label class="form-label fw-bold">Tanggal Kejadian</label>
                                 <input type="date" name="incident_date" class="form-control"
                                     value="{{ old('incident_date') }}" required>
                             </div>
 
                             <div class="col-12 mb-4">
-                                <label class="form-label">Foto Barang</label>
+                                <label class="form-label fw-bold">Foto Barang</label>
                                 <input type="file" name="image" class="form-control" accept=".jpg,.jpeg,.png" required>
                                 <small class="text-muted">
                                     Format JPG, JPEG, atau PNG. Maksimal 2 MB.
@@ -113,7 +113,7 @@
                                 Simpan dan Publikasikan
                             </button>
 
-                            <a href="{{ route('admin.reports') }}" class="btn btn-light">
+                            <a href="{{ route('admin.reports') }}" class="btn btn-danger">
                                 Batal
                             </a>
                         </div>

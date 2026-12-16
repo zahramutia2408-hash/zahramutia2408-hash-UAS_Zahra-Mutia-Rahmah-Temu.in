@@ -23,16 +23,14 @@ class DatabaseSeeder extends Seeder
             ]
         );
 
-        // Akun Pengunjung
+        // Akun User
         User::updateOrCreate(
-            ['email' => 'pengunjung@gmail.com'],
+            ['email' => 'user@gmail.com'],
             [
-                'name' => 'Pengunjung Temu.in',
+                'name' => 'User Temu.in',
                 'password' => Hash::make('12345678'),
                 'role' => 'user',
             ]
         );
-
-        $this->call(ReportSeeder::class);
     }
 }

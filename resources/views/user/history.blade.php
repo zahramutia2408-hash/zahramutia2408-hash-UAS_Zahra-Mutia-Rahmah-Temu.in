@@ -86,7 +86,7 @@
 
                                         <div>
                                             @if ($activity->status === 'menunggu')
-                                                <span class="badge bg-warning text-dark">Menunggu Verifikasi</span>
+                                                <span class="badge bg-warning">Menunggu</span>
                                             @elseif ($activity->status === 'disetujui' || $activity->status === 'dipublikasikan')
                                                 <span class="badge bg-success">Disetujui</span>
                                             @elseif ($activity->status === 'ditolak')

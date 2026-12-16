@@ -26,15 +26,9 @@
 
         <div class="container py-5">
 
-            @if (request('from') === 'my-reports')
-                <a href="{{ route('user.reports.my') }}" class="btn btn-outline-secondary mb-4">
-                    &larr; Kembali ke Riwayat Laporan
-                </a>
-            @else
-                <a href="{{ route('home') }}" class="btn btn-outline-secondary mb-4">
-                    &larr; Kembali ke Katalog
-                </a>
-            @endif
+            <a href="{{ route('home') }}" class="btn btn-primary btn-sm detail-button mb-3">
+                &larr; Kembali ke Katalog
+            </a>
 
             @if (session('success'))
                 <div class="alert alert-success alert-dismissible fade show" role="alert">
@@ -45,7 +39,6 @@
 
             <div class="card border-0 shadow-sm">
                 <div class="row g-0">
-
 
                     <div class="col-md-4 d-flex align-items-center justify-content-center p-3">
                         @if ($report->image_path)
@@ -109,7 +102,8 @@
 
                                 @auth
                                     @if (auth()->id() !== $report->user_id)
-                                        <a href="{{ route('user.claims.create', $report->id) }}" class="btn btn-success">
+                                        <a href="{{ route('user.claims.create', $report->id) }}"
+                                            class="btn btn-primary btn-sm detail-button">
                                             Ajukan Klaim Barang
                                         </a>
                                     @else
@@ -128,7 +122,7 @@
                                 @auth
                                     @if (auth()->id() !== $report->user_id)
                                         <a href="{{ route('user.confirmations.create', $report->id) }}"
-                                            class="btn btn-success">
+                                            class="btn btn-primary btn-sm detail-button"">
                                             Saya Menemukan Barang Ini
                                         </a>
                                     @else

@@ -53,12 +53,12 @@
 
                             <a href="{{ route('user.reports.create') }}" class="download-btn">
                                 <i class="bi bi-search"></i>
-                                <span>Laporkan Barang</span>
+                                <span class="fw-bold">Laporkan Barang</span>
                             </a>
 
                             <a href="{{ route('home') }}" class="download-btn">
                                 <i class="bi bi-box-seam"></i>
-                                <span>Katalog Barang </span>
+                                <span class="fw-bold">Katalog Barang </span>
                             </a>
 
                         </div>

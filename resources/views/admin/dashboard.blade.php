@@ -18,6 +18,7 @@
                     </ul>
                 </div>
 
+                {{-- sapaan dashboard --}}
                 <div class="col-md-12">
                     <div class="page-header-title">
                         <h2 class="fw-bold mb-2">
@@ -34,9 +35,8 @@
         </div>
     </div>
 
-    <!-- [ Main Content ] start -->
+    {{-- card dasboard --}}
     <div class="row">
-        <!-- [ sample-page ] start -->
         <div class="col-md-6 col-xl-3">
             <div class="card dashboard-stat-card h-100">
                 <div class="card-body">
@@ -102,7 +102,7 @@
             </div>
         </div>
 
-    </div> {{-- Penutup row --}}
+    </div>
 
 @endsection
 
